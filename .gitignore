@@ -1,0 +1,26 @@
+# Gowin IDE temporary & log files
+*.log
+*.db
+*.binx
+*.bin
+*.user
+*.timing_paths
+*.power.html
+*.pin.html
+*.rpt.html
+*.tr.html
+impl/temp/
+*/src/impl/temp/
+
+# Simulation artifacts
+*.vvp
+*.vcd
+*.wlf
+
+# Old folder remnants
+test project/
+
+# System and editor files
+.vscode/
+Thumbs.db
+Desktop.ini

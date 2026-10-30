@@ -1,0 +1,18 @@
+-d C:\VSCodeProjects\SiPeed\test_project\src\impl\gwsynthesis\button_lcd.vg
+-p GW1NR-9C-QFN88P-6
+-pn GW1NR-LV9QN88PC6/I5
+-cst C:\VSCodeProjects\SiPeed\test_project\src\pins.cst
+-cfg C:\VSCodeProjects\SiPeed\test_project\src\impl\pnr\device.cfg
+-sdc C:\VSCodeProjects\SiPeed\test_project\src\timing.sdc
+-bit
+-tr
+-ph
+-timing
+-cst_error
+-place_option 0
+-route_option 0
+-retiming_resource none
+-clock_route_order 0
+-correct_hold 1
+-route_maxfan 23
+-global_freq 50.000

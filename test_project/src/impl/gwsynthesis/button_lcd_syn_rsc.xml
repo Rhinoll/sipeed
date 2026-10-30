@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="button_lcd_top" Register="16" Alu="15" Lut="10" T_Register="313(16)" T_Alu="72(15)" T_Lut="848(10)">
+ <SubModule name="counter" Register="86" Alu="43" Lut="61" T_Register="86(86)" T_Alu="43(43)" T_Lut="61(61)"/>
+ <SubModule name="display" Register="108" Alu="5" Lut="237" T_Register="132(108)" T_Alu="11(5)" T_Lut="613(237)">
+  <SubModule name="renderer" Alu="6" Lut="341" T_Alu="6(6)" T_Lut="341(341)"/>
+  <SubModule name="transmitter" Register="24" Lut="35" T_Register="24(24)" T_Lut="35(35)"/>
+ </SubModule>
+ <SubModule name="logger" Register="54" Alu="3" Lut="125" T_Register="79(54)" T_Alu="3(3)" T_Lut="164(125)">
+  <SubModule name="utx" Register="25" Lut="39" T_Register="25(25)" T_Lut="39(39)"/>
+ </SubModule>
+</Module>
