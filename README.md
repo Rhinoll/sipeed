@@ -13,6 +13,7 @@
   - `src/` — исходные коды RTL.
   - `scripts/` — скрипты сборки и прошивки.
   - `mds/` — документация основного проекта ([README.md](main_project/mds/README.md)) и подробное руководство по распайке и подключению датчика ([bh1750_pinout_guide.md](main_project/mds/bh1750_pinout_guide.md)).
+  - `images/` — наглядная схема распиновки платы ([CTRL-CPLD-TANG-NANO-9K_2-1024x768.jpg](main_project/images/CTRL-CPLD-TANG-NANO-9K_2-1024x768.jpg)).
 
 Этот файл фиксирует подготовку Windows к работе с платой **Sipeed Tang Nano 9K**: установленное ПО, проверку лицензии и синтеза, диагностику подключения и рабочий способ обнаружения FPGA.
 
