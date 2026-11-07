@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="light_meter_top" Register="85" Alu="39" Lut="23" T_Register="541(85)" T_Alu="61(39)" T_Lut="1359(23)" T_MULTALU36X18="1(0)">
+ <SubModule name="reader" Register="100" Lut="238" MULTALU36X18="1" T_Register="137(100)" T_Alu="7(0)" T_Lut="308(238)" T_MULTALU36X18="1(1)">
+  <SubModule name="master" Register="37" Alu="7" Lut="70" T_Register="37(37)" T_Alu="7(7)" T_Lut="70(70)"/>
+ </SubModule>
+ <SubModule name="conv" Register="63" Alu="4" Lut="44" T_Register="63(63)" T_Alu="4(4)" T_Lut="44(44)"/>
+ <SubModule name="uart_out" Register="36" Lut="86" T_Register="61(36)" T_Lut="124(86)">
+  <SubModule name="utx" Register="25" Lut="38" T_Register="25(25)" T_Lut="38(38)"/>
+ </SubModule>
+ <SubModule name="renderer" Register="90" Alu="6" Lut="581" T_Register="90(90)" T_Alu="6(6)" T_Lut="581(581)"/>
+ <SubModule name="display" Register="81" Alu="5" Lut="244" T_Register="105(81)" T_Alu="5(5)" T_Lut="279(244)">
+  <SubModule name="transmitter" Register="24" Lut="35" T_Register="24(24)" T_Lut="35(35)"/>
+ </SubModule>
+</Module>

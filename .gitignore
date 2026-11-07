@@ -12,7 +12,8 @@
 impl/temp/
 */src/impl/temp/
 
-# Simulation artifacts
+# Simulation artifacts (sim_out/*.png and uart_log.txt are kept: screen previews + PC test input)
+*.ppm
 *.vvp
 *.vcd
 *.wlf

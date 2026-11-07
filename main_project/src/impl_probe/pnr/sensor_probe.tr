@@ -1,0 +1,2983 @@
+//Copyright (C)2014-2026 Gowin Semiconductor Corporation.
+//All rights reserved.
+
+INTRODUCTION:
+The document contains two main sections: Timing Report Directory and Core Timing Report.
+
+============================================================
+Note:Timing Report Directory
+
+1. Timing Message
+2. Timing Summaries
+	2.1 STA Tool Run Summary
+	2.2 Clock Summary
+	2.3 Max Frequency Summary
+	2.4 Total Negative Slack Summary
+3. Timing Details
+	3.1 Path Slacks Table
+		3.1.1 Setup Paths Table
+		3.1.2 Hold Paths Table
+		3.1.3 Recovery Paths Table
+		3.1.4 Removal Paths Table
+	3.2 Minimum Pulse Width Table
+	3.3 Timing Report By Analysis Type
+		3.3.1 Setup Analysis Report
+		3.3.2 Hold Analysis Report
+		3.3.3 Recovery Analysis Report
+		3.3.4 Removal Analysis Report
+	3.4 Minimum Pulse Width Report
+	3.5 High Fanout Nets Report
+	3.6 Route Congestions Report
+	3.7 Timing Exceptions Report
+		3.7.1 Setup Analysis Report
+		3.7.2 Hold Analysis Report
+		3.7.3 Recovery Analysis Report
+		3.7.4 Recovery Analysis Report
+	3.8 Timing Constraints Report
+
+============================================================
+
+Note:Core Timing Report
+
+1. Timing Messages
+<Report Title>: Timing Analysis Report
+<Design File>: C:\VSCodeProjects\SiPeed\main_project\src\impl\gwsynthesis\sensor_probe.vg
+<Physical Constraints File>: C:\VSCodeProjects\SiPeed\main_project\src\pins_probe.cst
+<Timing Constraints File>: C:\VSCodeProjects\SiPeed\main_project\src\timing_probe.sdc
+<Tool Version>: V1.9.12.04 (64-bit)
+<Part Number>: GW1NR-LV9QN88PC6/I5
+<Device>: GW1NR-9
+<Device Version>: C
+<Created Time>: Sat Nov  7 15:06:29 2026
+
+
+2. Timing Summaries
+2.1 STA Tool Run Summary
+<Setup Delay Model>:Slow 1.14V 85C C6/I5
+<Hold Delay Model>:Fast 1.26V 0C C6/I5
+<Numbers of Paths Analyzed>:1109
+<Numbers of Endpoints Analyzed>:1161
+<Numbers of Falling Endpoints>:0
+<Numbers of Setup Violated Endpoints>:0
+<Numbers of Hold Violated Endpoints>:0
+
+2.2 Clock Summary
+  NO.   Clock Name   Type   Period   Frequency   Rise     Fall    Source   Master   Objects  
+ ===== ============ ====== ======== =========== ======= ======== ======== ======== ========= 
+  1     sys_clk      Base   37.037   27.000MHz   0.000   18.518                     clk      
+
+2.3 Max Frequency Summary
+  NO.   Clock Name   Constraint    Actual Fmax   Level   Entity  
+ ===== ============ ============= ============= ======= ======== 
+  1     sys_clk      27.000(MHz)   54.965(MHz)   7       TOP     
+
+2.4 Total Negative Slack Summary
+  Clock Name   Analysis Type   EndPoints TNS   Number of EndPoints  
+ ============ =============== =============== ===================== 
+  sys_clk      setup           0.000           0                    
+  sys_clk      hold            0.000           0                    
+
+
+3. Timing Details
+3.1 Path Slacks Table
+3.1.1 Setup Paths Table
+<Report Command>:report_timing -setup -max_paths 25 -max_common_paths 1
+  Path Number   Path Slack           From Node                     To Node             From Clock     To Clock     Relation   Clock Skew   Data Delay  
+ ============= ============ ============================ ============================ ============= ============= ========== ============ ============ 
+  1             18.844       reporter/idx_3_s1/Q          reporter/uart_byte_2_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        17.793      
+  2             19.461       reporter/idx_1_s1/Q          reporter/uart_byte_0_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        17.176      
+  3             19.840       reporter/idx_1_s1/Q          reporter/uart_byte_4_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        16.797      
+  4             20.577       reporter/idx_3_s1/Q          reporter/uart_byte_1_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        16.060      
+  5             20.649       reporter/idx_1_s1/Q          reporter/uart_byte_5_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        15.988      
+  6             20.711       reporter/idx_1_s1/Q          reporter/uart_byte_3_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        15.926      
+  7             20.902       probe/period_timer_21_s0/Q   probe/period_timer_16_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        15.735      
+  8             20.902       probe/period_timer_21_s0/Q   probe/period_timer_21_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        15.735      
+  9             21.110       probe/period_timer_21_s0/Q   probe/period_timer_20_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        15.527      
+  10            21.110       probe/period_timer_21_s0/Q   probe/period_timer_22_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        15.527      
+  11            21.175       probe/period_timer_21_s0/Q   probe/period_timer_10_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        15.462      
+  12            21.578       reporter/idx_1_s1/Q          reporter/uart_byte_6_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        15.059      
+  13            21.651       probe/period_timer_21_s0/Q   probe/period_timer_1_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.986      
+  14            21.651       probe/period_timer_21_s0/Q   probe/period_timer_2_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.986      
+  15            21.651       probe/period_timer_21_s0/Q   probe/period_timer_7_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.986      
+  16            21.651       probe/period_timer_21_s0/Q   probe/period_timer_19_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.986      
+  17            21.651       probe/period_timer_21_s0/Q   probe/period_timer_25_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.986      
+  18            21.651       probe/period_timer_21_s0/Q   probe/period_timer_27_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.986      
+  19            21.659       probe/period_timer_21_s0/Q   probe/period_timer_4_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.978      
+  20            21.659       probe/period_timer_21_s0/Q   probe/period_timer_8_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.978      
+  21            21.659       probe/period_timer_21_s0/Q   probe/period_timer_23_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.978      
+  22            21.659       probe/period_timer_21_s0/Q   probe/period_timer_28_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.978      
+  23            22.022       probe/period_timer_21_s0/Q   probe/period_timer_5_s0/D    sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.615      
+  24            22.022       probe/period_timer_21_s0/Q   probe/period_timer_18_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.615      
+  25            22.022       probe/period_timer_21_s0/Q   probe/period_timer_26_s0/D   sys_clk:[R]   sys_clk:[R]   37.037     0.000        14.615      
+
+3.1.2 Hold Paths Table
+<Report Command>:report_timing -hold -max_paths 25 -max_common_paths 1
+  Path Number   Path Slack              From Node                          To Node               From Clock     To Clock     Relation   Clock Skew   Data Delay  
+ ============= ============ ================================= ================================= ============= ============= ========== ============ ============ 
+  1             0.542        reporter/conv_ack/busy_s1/Q       reporter/conv_ack/acc_4_s0/CE     sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.554       
+  2             0.542        reporter/conv_ack/busy_s1/Q       reporter/conv_ack/acc_7_s0/CE     sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.554       
+  3             0.542        reporter/conv_lux/busy_s1/Q       reporter/conv_lux/acc_14_s0/CE    sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.554       
+  4             0.641        probe/raw_15_s0/Q                 probe/lux_product_0_s0/A[15]      sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.845       
+  5             0.645        probe/raw_6_s0/Q                  probe/lux_product_0_s0/A[6]       sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.849       
+  6             0.645        probe/raw_5_s0/Q                  probe/lux_product_0_s0/A[5]       sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.849       
+  7             0.708        reporter/utx/baud_count_10_s2/Q   reporter/utx/baud_count_10_s2/D   sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  8             0.708        reporter/utx/state_1_s0/Q         reporter/utx/state_1_s0/D         sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  9             0.708        reporter/conv_ack/sh_8_s3/Q       reporter/conv_ack/sh_8_s3/D       sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  10            0.708        reporter/conv_ack/sh_9_s3/Q       reporter/conv_ack/sh_9_s3/D       sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  11            0.708        reporter/conv_ack/sh_11_s3/Q      reporter/conv_ack/sh_11_s3/D      sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  12            0.708        reporter/conv_ack/sh_13_s3/Q      reporter/conv_ack/sh_13_s3/D      sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  13            0.708        reporter/conv_lux/sh_0_s3/Q       reporter/conv_lux/sh_0_s3/D       sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  14            0.708        probe/timer_4_s1/Q                probe/timer_4_s1/D                sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  15            0.708        probe/timer_11_s1/Q               probe/timer_11_s1/D               sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  16            0.708        probe/timer_22_s1/Q               probe/timer_22_s1/D               sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  17            0.708        probe/timer_31_s1/Q               probe/timer_31_s1/D               sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  18            0.708        probe/ret_1_s1/Q                  probe/ret_1_s1/D                  sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  19            0.708        probe/ret_3_s1/Q                  probe/ret_3_s1/D                  sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  20            0.708        probe/period_timer_0_s0/Q         probe/period_timer_0_s0/D         sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  21            0.708        probe/period_timer_4_s0/Q         probe/period_timer_4_s0/D         sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  22            0.708        probe/period_timer_7_s0/Q         probe/period_timer_7_s0/D         sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  23            0.708        probe/period_timer_8_s0/Q         probe/period_timer_8_s0/D         sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  24            0.708        probe/period_timer_12_s0/Q        probe/period_timer_12_s0/D        sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+  25            0.708        probe/period_timer_25_s0/Q        probe/period_timer_25_s0/D        sys_clk:[R]   sys_clk:[R]   0.000      0.000        0.708       
+
+3.1.3 Recovery Paths Table
+<Report Command>:report_timing -recovery -max_paths 25 -max_common_paths 1
+Nothing to report!
+3.1.4 Removal Paths Table
+<Report Command>:report_timing -removal -max_paths 25 -max_common_paths 1
+Nothing to report!
+3.2 Minimum Pulse Width Table
+Report Command:report_min_pulse_width -nworst 10 -detail
+  Number   Slack    Actual Width   Required Width        Type          Clock            Objects           
+ ======== ======== ============== ================ ================= ========= ========================== 
+  1        15.465   16.715         1.250            Low Pulse Width   sys_clk   power_on_14_s0            
+  2        15.465   16.715         1.250            Low Pulse Width   sys_clk   power_on_12_s0            
+  3        15.465   16.715         1.250            Low Pulse Width   sys_clk   power_on_8_s0             
+  4        15.465   16.715         1.250            Low Pulse Width   sys_clk   power_on_0_s0             
+  5        15.465   16.715         1.250            Low Pulse Width   sys_clk   hb_9_s0                   
+  6        15.465   16.715         1.250            Low Pulse Width   sys_clk   probe/period_timer_14_s0  
+  7        15.465   16.715         1.250            Low Pulse Width   sys_clk   probe/first_addr_1_s0     
+  8        15.465   16.715         1.250            Low Pulse Width   sys_clk   reporter/done_s0          
+  9        15.465   16.715         1.250            Low Pulse Width   sys_clk   reporter/uart_byte_0_s0   
+  10       15.465   16.715         1.250            Low Pulse Width   sys_clk   probe/first_addr_2_s0     
+
+3.3 Timing Report By Analysis Type
+3.3.1 Setup Analysis Report
+Report Command:report_timing -setup -max_paths 25 -max_common_paths 1
+						Path1						
+Path Summary:
+Slack             : 18.844
+Data Arrival Time : 22.523
+Data Required Time: 41.367
+From              : reporter/idx_3_s1
+To                : reporter/uart_byte_2_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE             
+ ======== ======= ====== ==== ======== ============== =========================== 
+  0.000    0.000                                       active clock edge time     
+  0.000    0.000                                       sys_clk                    
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                 
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                 
+  4.730    2.642   tNET   RR   1        R23C34[1][B]   reporter/idx_3_s1/CLK      
+  5.188    0.458   tC2Q   RF   22       R23C34[1][B]   reporter/idx_3_s1/Q        
+  8.881    3.693   tNET   FF   1        R18C39[2][B]   reporter/n1344_s164/I2     
+  9.665    0.784   tINS   FF   9        R18C39[2][B]   reporter/n1344_s164/F      
+  15.361   5.696   tNET   FF   1        R22C27[1][A]   reporter/n1349_s142/I2     
+  16.545   1.184   tINS   FR   2        R22C27[1][A]   reporter/n1349_s142/F      
+  17.311   0.766   tNET   RR   1        R20C28[0][A]   reporter/n1348_s131/I3     
+  17.958   0.647   tINS   RR   1        R20C28[0][A]   reporter/n1348_s131/F      
+  18.693   0.735   tNET   RR   1        R20C30[3][B]   reporter/n1348_s116/I3     
+  19.856   1.163   tINS   RR   1        R20C30[3][B]   reporter/n1348_s116/F      
+  19.858   0.002   tNET   RR   1        R20C30[1][A]   reporter/n1348_s109/I0     
+  21.021   1.163   tINS   RR   1        R20C30[1][A]   reporter/n1348_s109/F      
+  21.360   0.339   tNET   RR   1        R20C31[0][A]   reporter/n1348_s107/I1     
+  22.523   1.163   tINS   RR   1        R20C31[0][A]   reporter/n1348_s107/F      
+  22.523   0.000   tNET   RR   1        R20C31[0][A]   reporter/uart_byte_2_s0/D  
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============== ============================= 
+  37.037   37.037                                       active clock edge time       
+  37.037   0.000                                        sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]       clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]       clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R20C31[0][A]   reporter/uart_byte_2_s0/CLK  
+  41.367   -0.400   tSu         1        R20C31[0][A]   reporter/uart_byte_2_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.104 34.305%, 
+                    route: 11.231 63.119%, 
+                    tC2Q: 0.458 2.576%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path2						
+Path Summary:
+Slack             : 19.461
+Data Arrival Time : 21.906
+Data Required Time: 41.367
+From              : reporter/idx_1_s1
+To                : reporter/uart_byte_0_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE             
+ ======== ======= ====== ==== ======== ============== =========================== 
+  0.000    0.000                                       active clock edge time     
+  0.000    0.000                                       sys_clk                    
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                 
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                 
+  4.730    2.642   tNET   RR   1        R23C34[1][A]   reporter/idx_1_s1/CLK      
+  5.188    0.458   tC2Q   RF   70       R23C34[1][A]   reporter/idx_1_s1/Q        
+  8.935    3.747   tNET   FF   1        R17C39[0][A]   reporter/n1344_s153/I2     
+  9.734    0.799   tINS   FF   17       R17C39[0][A]   reporter/n1344_s153/F      
+  14.906   5.172   tNET   FF   1        R17C31[1][A]   reporter/n1350_s152/I1     
+  16.069   1.163   tINS   FR   1        R17C31[1][A]   reporter/n1350_s152/F      
+  16.789   0.720   tNET   RR   1        R18C33[3][A]   reporter/n1350_s134/I2     
+  17.436   0.647   tINS   RR   1        R18C33[3][A]   reporter/n1350_s134/F      
+  17.438   0.002   tNET   RR   1        R18C33[1][B]   reporter/n1350_s115/I3     
+  18.456   1.018   tINS   RR   1        R18C33[1][B]   reporter/n1350_s115/F      
+  19.220   0.764   tNET   RR   1        R18C36[1][A]   reporter/n1350_s107/I1     
+  20.404   1.184   tINS   RR   1        R18C36[1][A]   reporter/n1350_s107/F      
+  20.743   0.339   tNET   RR   1        R18C37[0][A]   reporter/n1350_s104/I2     
+  21.906   1.163   tINS   RR   1        R18C37[0][A]   reporter/n1350_s104/F      
+  21.906   0.000   tNET   RR   1        R18C37[0][A]   reporter/uart_byte_0_s0/D  
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============== ============================= 
+  37.037   37.037                                       active clock edge time       
+  37.037   0.000                                        sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]       clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]       clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R18C37[0][A]   reporter/uart_byte_0_s0/CLK  
+  41.367   -0.400   tSu         1        R18C37[0][A]   reporter/uart_byte_0_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 5.974 34.780%, 
+                    route: 10.744 62.551%, 
+                    tC2Q: 0.458 2.668%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path3						
+Path Summary:
+Slack             : 19.840
+Data Arrival Time : 21.527
+Data Required Time: 41.367
+From              : reporter/idx_1_s1
+To                : reporter/uart_byte_4_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE             
+ ======== ======= ====== ==== ======== ============== =========================== 
+  0.000    0.000                                       active clock edge time     
+  0.000    0.000                                       sys_clk                    
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                 
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                 
+  4.730    2.642   tNET   RR   1        R23C34[1][A]   reporter/idx_1_s1/CLK      
+  5.188    0.458   tC2Q   RF   70       R23C34[1][A]   reporter/idx_1_s1/Q        
+  8.935    3.747   tNET   FF   1        R17C39[0][A]   reporter/n1344_s153/I2     
+  9.734    0.799   tINS   FF   17       R17C39[0][A]   reporter/n1344_s153/F      
+  14.816   5.082   tNET   FF   1        R18C29[0][B]   reporter/n1345_s143/I2     
+  15.463   0.647   tINS   FR   1        R18C29[0][B]   reporter/n1345_s143/F      
+  15.465   0.002   tNET   RR   1        R18C29[0][A]   reporter/n1345_s120/I3     
+  16.649   1.184   tINS   RR   2        R18C29[0][A]   reporter/n1345_s120/F      
+  17.967   1.318   tNET   RR   1        R20C36[0][B]   reporter/n1346_s109/I1     
+  19.130   1.163   tINS   RR   1        R20C36[0][B]   reporter/n1346_s109/F      
+  20.231   1.101   tNET   RR   1        R20C40[0][A]   reporter/n1346_s105/I0     
+  20.878   0.647   tINS   RR   1        R20C40[0][A]   reporter/n1346_s105/F      
+  20.880   0.002   tNET   RR   1        R20C40[0][B]   reporter/n1346_s104/I0     
+  21.527   0.647   tINS   RR   1        R20C40[0][B]   reporter/n1346_s104/F      
+  21.527   0.000   tNET   RR   1        R20C40[0][B]   reporter/uart_byte_4_s0/D  
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============== ============================= 
+  37.037   37.037                                       active clock edge time       
+  37.037   0.000                                        sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]       clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]       clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R20C40[0][B]   reporter/uart_byte_4_s0/CLK  
+  41.367   -0.400   tSu         1        R20C40[0][B]   reporter/uart_byte_4_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 5.087 30.285%, 
+                    route: 11.252 66.987%, 
+                    tC2Q: 0.458 2.729%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path4						
+Path Summary:
+Slack             : 20.577
+Data Arrival Time : 20.790
+Data Required Time: 41.367
+From              : reporter/idx_3_s1
+To                : reporter/uart_byte_1_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE             
+ ======== ======= ====== ==== ======== ============== =========================== 
+  0.000    0.000                                       active clock edge time     
+  0.000    0.000                                       sys_clk                    
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                 
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                 
+  4.730    2.642   tNET   RR   1        R23C34[1][B]   reporter/idx_3_s1/CLK      
+  5.188    0.458   tC2Q   RF   22       R23C34[1][B]   reporter/idx_3_s1/Q        
+  8.881    3.693   tNET   FF   1        R18C39[2][B]   reporter/n1344_s164/I2     
+  9.665    0.784   tINS   FF   9        R18C39[2][B]   reporter/n1344_s164/F      
+  15.582   5.917   tNET   FF   1        R22C27[2][B]   reporter/n1349_s143/I2     
+  16.745   1.163   tINS   FR   1        R22C27[2][B]   reporter/n1349_s143/F      
+  17.084   0.339   tNET   RR   1        R22C28[0][B]   reporter/n1349_s122/I3     
+  18.247   1.163   tINS   RR   1        R22C28[0][B]   reporter/n1349_s122/F      
+  18.249   0.002   tNET   RR   1        R22C28[2][B]   reporter/n1349_s108/I1     
+  19.433   1.184   tINS   RR   1        R22C28[2][B]   reporter/n1349_s108/F      
+  19.772   0.339   tNET   RR   1        R21C28[1][B]   reporter/n1349_s104/I3     
+  20.790   1.018   tINS   RR   1        R21C28[1][B]   reporter/n1349_s104/F      
+  20.790   0.000   tNET   RR   1        R21C28[1][B]   reporter/uart_byte_1_s0/D  
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============== ============================= 
+  37.037   37.037                                       active clock edge time       
+  37.037   0.000                                        sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]       clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]       clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R21C28[1][B]   reporter/uart_byte_1_s0/CLK  
+  41.367   -0.400   tSu         1        R21C28[1][B]   reporter/uart_byte_1_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 6
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 5.312 33.075%, 
+                    route: 10.290 64.071%, 
+                    tC2Q: 0.458 2.854%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path5						
+Path Summary:
+Slack             : 20.649
+Data Arrival Time : 20.718
+Data Required Time: 41.367
+From              : reporter/idx_1_s1
+To                : reporter/uart_byte_5_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE             
+ ======== ======= ====== ==== ======== ============== =========================== 
+  0.000    0.000                                       active clock edge time     
+  0.000    0.000                                       sys_clk                    
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                 
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                 
+  4.730    2.642   tNET   RR   1        R23C34[1][A]   reporter/idx_1_s1/CLK      
+  5.188    0.458   tC2Q   RF   70       R23C34[1][A]   reporter/idx_1_s1/Q        
+  8.935    3.747   tNET   FF   1        R17C39[0][A]   reporter/n1344_s153/I2     
+  9.734    0.799   tINS   FF   17       R17C39[0][A]   reporter/n1344_s153/F      
+  14.816   5.082   tNET   FF   1        R18C29[0][B]   reporter/n1345_s143/I2     
+  15.463   0.647   tINS   FR   1        R18C29[0][B]   reporter/n1345_s143/F      
+  15.465   0.002   tNET   RR   1        R18C29[0][A]   reporter/n1345_s120/I3     
+  16.649   1.184   tINS   RR   2        R18C29[0][A]   reporter/n1345_s120/F      
+  18.011   1.362   tNET   RR   1        R20C38[3][B]   reporter/n1345_s110/I0     
+  19.195   1.184   tINS   RR   1        R20C38[3][B]   reporter/n1345_s110/F      
+  19.534   0.339   tNET   RR   1        R20C39[0][A]   reporter/n1345_s106/I3     
+  20.718   1.184   tINS   RR   1        R20C39[0][A]   reporter/n1345_s106/F      
+  20.718   0.000   tNET   RR   1        R20C39[0][A]   reporter/uart_byte_5_s0/D  
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============== ============================= 
+  37.037   37.037                                       active clock edge time       
+  37.037   0.000                                        sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]       clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]       clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R20C39[0][A]   reporter/uart_byte_5_s0/CLK  
+  41.367   -0.400   tSu         1        R20C39[0][A]   reporter/uart_byte_5_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 6
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 4.998 31.260%, 
+                    route: 10.532 65.873%, 
+                    tC2Q: 0.458 2.867%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path6						
+Path Summary:
+Slack             : 20.711
+Data Arrival Time : 20.656
+Data Required Time: 41.367
+From              : reporter/idx_1_s1
+To                : reporter/uart_byte_3_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE             
+ ======== ======= ====== ==== ======== ============== =========================== 
+  0.000    0.000                                       active clock edge time     
+  0.000    0.000                                       sys_clk                    
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                 
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                 
+  4.730    2.642   tNET   RR   1        R23C34[1][A]   reporter/idx_1_s1/CLK      
+  5.188    0.458   tC2Q   RF   70       R23C34[1][A]   reporter/idx_1_s1/Q        
+  8.767    3.579   tNET   FF   1        R18C40[0][B]   reporter/n1346_s113/I0     
+  9.235    0.468   tINS   FF   18       R18C40[0][B]   reporter/n1346_s113/F      
+  14.037   4.802   tNET   FF   1        R21C31[0][B]   reporter/n1347_s163/I1     
+  15.200   1.163   tINS   FR   1        R21C31[0][B]   reporter/n1347_s163/F      
+  15.583   0.383   tNET   RR   1        R21C33[1][B]   reporter/n1347_s133/I0     
+  16.767   1.184   tINS   RR   1        R21C33[1][B]   reporter/n1347_s133/F      
+  17.487   0.720   tNET   RR   1        R20C33[2][A]   reporter/n1347_s116/I3     
+  18.505   1.018   tINS   RR   1        R20C33[2][A]   reporter/n1347_s116/F      
+  18.844   0.339   tNET   RR   1        R20C32[2][B]   reporter/n1347_s112/I0     
+  19.491   0.647   tINS   RR   1        R20C32[2][B]   reporter/n1347_s112/F      
+  19.493   0.002   tNET   RR   1        R20C32[0][A]   reporter/n1347_s111/I0     
+  20.656   1.163   tINS   RR   1        R20C32[0][A]   reporter/n1347_s111/F      
+  20.656   0.000   tNET   RR   1        R20C32[0][A]   reporter/uart_byte_3_s0/D  
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============== ============================= 
+  37.037   37.037                                       active clock edge time       
+  37.037   0.000                                        sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]       clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]       clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R20C32[0][A]   reporter/uart_byte_3_s0/CLK  
+  41.367   -0.400   tSu         1        R20C32[0][A]   reporter/uart_byte_3_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 5.643 35.432%, 
+                    route: 9.825 61.690%, 
+                    tC2Q: 0.458 2.878%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path7						
+Path Summary:
+Slack             : 20.902
+Data Arrival Time : 20.465
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_16_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  15.742   0.799   tINS   RF   32       R18C17[0][A]   probe/n875_s44/F              
+  19.818   4.076   tNET   FF   1        R18C8[2][B]    probe/n859_s43/I1             
+  20.465   0.647   tINS   FR   1        R18C8[2][B]    probe/n859_s43/F              
+  20.465   0.000   tNET   RR   1        R18C8[2][B]    probe/period_timer_16_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R18C8[2][B]   probe/period_timer_16_s0/CLK  
+  41.367   -0.400   tSu         1        R18C8[2][B]   probe/period_timer_16_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 5.684 36.123%, 
+                    route: 9.593 60.965%, 
+                    tC2Q: 0.458 2.913%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path8						
+Path Summary:
+Slack             : 20.902
+Data Arrival Time : 20.465
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_21_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  15.742   0.799   tINS   RF   32       R18C17[0][A]   probe/n875_s44/F              
+  19.818   4.076   tNET   FF   1        R18C8[2][A]    probe/n854_s43/I1             
+  20.465   0.647   tINS   FR   1        R18C8[2][A]    probe/n854_s43/F              
+  20.465   0.000   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R18C8[2][A]   probe/period_timer_21_s0/CLK  
+  41.367   -0.400   tSu         1        R18C8[2][A]   probe/period_timer_21_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 5.684 36.123%, 
+                    route: 9.593 60.965%, 
+                    tC2Q: 0.458 2.913%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path9						
+Path Summary:
+Slack             : 21.110
+Data Arrival Time : 20.257
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_20_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  19.073   2.946   tNET   RR   1        R21C7[2][B]    probe/n855_s43/I3             
+  20.257   1.184   tINS   RR   1        R21C7[2][B]    probe/n855_s43/F              
+  20.257   0.000   tNET   RR   1        R21C7[2][B]    probe/period_timer_20_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R21C7[2][B]   probe/period_timer_20_s0/CLK  
+  41.367   -0.400   tSu         1        R21C7[2][B]   probe/period_timer_20_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.606 42.544%, 
+                    route: 8.463 54.504%, 
+                    tC2Q: 0.458 2.952%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path10						
+Path Summary:
+Slack             : 21.110
+Data Arrival Time : 20.257
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_22_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  19.073   2.946   tNET   RR   1        R20C7[2][B]    probe/n853_s43/I2             
+  20.257   1.184   tINS   RR   1        R20C7[2][B]    probe/n853_s43/F              
+  20.257   0.000   tNET   RR   1        R20C7[2][B]    probe/period_timer_22_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R20C7[2][B]   probe/period_timer_22_s0/CLK  
+  41.367   -0.400   tSu         1        R20C7[2][B]   probe/period_timer_22_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.606 42.544%, 
+                    route: 8.463 54.504%, 
+                    tC2Q: 0.458 2.952%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path11						
+Path Summary:
+Slack             : 21.175
+Data Arrival Time : 20.192
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_10_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  15.742   0.799   tINS   RF   32       R18C17[0][A]   probe/n875_s44/F              
+  19.174   3.432   tNET   FF   1        R20C8[0][B]    probe/n865_s43/I3             
+  20.192   1.018   tINS   FR   1        R20C8[0][B]    probe/n865_s43/F              
+  20.192   0.000   tNET   RR   1        R20C8[0][B]    probe/period_timer_10_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R20C8[0][B]   probe/period_timer_10_s0/CLK  
+  41.367   -0.400   tSu         1        R20C8[0][B]   probe/period_timer_10_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.055 39.160%, 
+                    route: 8.949 57.876%, 
+                    tC2Q: 0.458 2.964%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path12						
+Path Summary:
+Slack             : 21.578
+Data Arrival Time : 19.789
+Data Required Time: 41.367
+From              : reporter/idx_1_s1
+To                : reporter/uart_byte_6_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE             
+ ======== ======= ====== ==== ======== ============== =========================== 
+  0.000    0.000                                       active clock edge time     
+  0.000    0.000                                       sys_clk                    
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                 
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                 
+  4.730    2.642   tNET   RR   1        R23C34[1][A]   reporter/idx_1_s1/CLK      
+  5.188    0.458   tC2Q   RF   70       R23C34[1][A]   reporter/idx_1_s1/Q        
+  9.039    3.851   tNET   FF   1        R17C27[3][A]   reporter/n1348_s113/I0     
+  9.823    0.784   tINS   FF   19       R17C27[3][A]   reporter/n1348_s113/F      
+  14.485   4.662   tNET   FF   1        R20C34[1][B]   reporter/n1344_s141/I0     
+  15.669   1.184   tINS   FR   1        R20C34[1][B]   reporter/n1344_s141/F      
+  15.671   0.002   tNET   RR   1        R20C34[0][A]   reporter/n1344_s115/I1     
+  16.855   1.184   tINS   RR   1        R20C34[0][A]   reporter/n1344_s115/F      
+  17.956   1.101   tNET   RR   1        R21C37[1][A]   reporter/n1344_s108/I0     
+  19.140   1.184   tINS   RR   1        R21C37[1][A]   reporter/n1344_s108/F      
+  19.142   0.002   tNET   RR   1        R21C37[2][A]   reporter/n1344_s106/I1     
+  19.789   0.647   tINS   RR   1        R21C37[2][A]   reporter/n1344_s106/F      
+  19.789   0.000   tNET   RR   1        R21C37[2][A]   reporter/uart_byte_6_s0/D  
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============== ============================= 
+  37.037   37.037                                       active clock edge time       
+  37.037   0.000                                        sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]       clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]       clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R21C37[2][A]   reporter/uart_byte_6_s0/CLK  
+  41.367   -0.400   tSu         1        R21C37[2][A]   reporter/uart_byte_6_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 6
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 4.983 33.089%, 
+                    route: 9.618 63.867%, 
+                    tC2Q: 0.458 3.044%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path13						
+Path Summary:
+Slack             : 21.651
+Data Arrival Time : 19.716
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_1_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.698   2.571   tNET   RR   1        R22C8[0][B]    probe/n874_s43/I2             
+  19.716   1.018   tINS   RR   1        R22C8[0][B]    probe/n874_s43/F              
+  19.716   0.000   tNET   RR   1        R22C8[0][B]    probe/period_timer_1_s0/D     
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                  NODE              
+ ======== ======== ====== ==== ======== ============= ============================= 
+  37.037   37.037                                      active clock edge time       
+  37.037   0.000                                       sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R22C8[0][B]   probe/period_timer_1_s0/CLK  
+  41.367   -0.400   tSu         1        R22C8[0][B]   probe/period_timer_1_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.972%, 
+                    route: 8.088 53.969%, 
+                    tC2Q: 0.458 3.058%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path14						
+Path Summary:
+Slack             : 21.651
+Data Arrival Time : 19.716
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_2_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.698   2.571   tNET   RR   1        R23C8[0][B]    probe/n873_s45/I3             
+  19.716   1.018   tINS   RR   1        R23C8[0][B]    probe/n873_s45/F              
+  19.716   0.000   tNET   RR   1        R23C8[0][B]    probe/period_timer_2_s0/D     
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                  NODE              
+ ======== ======== ====== ==== ======== ============= ============================= 
+  37.037   37.037                                      active clock edge time       
+  37.037   0.000                                       sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R23C8[0][B]   probe/period_timer_2_s0/CLK  
+  41.367   -0.400   tSu         1        R23C8[0][B]   probe/period_timer_2_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.972%, 
+                    route: 8.088 53.969%, 
+                    tC2Q: 0.458 3.058%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path15						
+Path Summary:
+Slack             : 21.651
+Data Arrival Time : 19.716
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_7_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.698   2.571   tNET   RR   1        R22C8[0][A]    probe/n868_s43/I3             
+  19.716   1.018   tINS   RR   1        R22C8[0][A]    probe/n868_s43/F              
+  19.716   0.000   tNET   RR   1        R22C8[0][A]    probe/period_timer_7_s0/D     
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                  NODE              
+ ======== ======== ====== ==== ======== ============= ============================= 
+  37.037   37.037                                      active clock edge time       
+  37.037   0.000                                       sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R22C8[0][A]   probe/period_timer_7_s0/CLK  
+  41.367   -0.400   tSu         1        R22C8[0][A]   probe/period_timer_7_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.972%, 
+                    route: 8.088 53.969%, 
+                    tC2Q: 0.458 3.058%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path16						
+Path Summary:
+Slack             : 21.651
+Data Arrival Time : 19.716
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_19_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.698   2.571   tNET   RR   1        R22C8[1][B]    probe/n856_s43/I3             
+  19.716   1.018   tINS   RR   1        R22C8[1][B]    probe/n856_s43/F              
+  19.716   0.000   tNET   RR   1        R22C8[1][B]    probe/period_timer_19_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R22C8[1][B]   probe/period_timer_19_s0/CLK  
+  41.367   -0.400   tSu         1        R22C8[1][B]   probe/period_timer_19_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.972%, 
+                    route: 8.088 53.969%, 
+                    tC2Q: 0.458 3.058%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path17						
+Path Summary:
+Slack             : 21.651
+Data Arrival Time : 19.716
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_25_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.698   2.571   tNET   RR   1        R22C8[1][A]    probe/n850_s43/I2             
+  19.716   1.018   tINS   RR   1        R22C8[1][A]    probe/n850_s43/F              
+  19.716   0.000   tNET   RR   1        R22C8[1][A]    probe/period_timer_25_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R22C8[1][A]   probe/period_timer_25_s0/CLK  
+  41.367   -0.400   tSu         1        R22C8[1][A]   probe/period_timer_25_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.972%, 
+                    route: 8.088 53.969%, 
+                    tC2Q: 0.458 3.058%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path18						
+Path Summary:
+Slack             : 21.651
+Data Arrival Time : 19.716
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_27_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.698   2.571   tNET   RR   1        R23C8[1][B]    probe/n848_s43/I3             
+  19.716   1.018   tINS   RR   1        R23C8[1][B]    probe/n848_s43/F              
+  19.716   0.000   tNET   RR   1        R23C8[1][B]    probe/period_timer_27_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R23C8[1][B]   probe/period_timer_27_s0/CLK  
+  41.367   -0.400   tSu         1        R23C8[1][B]   probe/period_timer_27_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.972%, 
+                    route: 8.088 53.969%, 
+                    tC2Q: 0.458 3.058%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path19						
+Path Summary:
+Slack             : 21.659
+Data Arrival Time : 19.708
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_4_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.690   2.563   tNET   RR   1        R23C7[1][A]    probe/n871_s43/I3             
+  19.708   1.018   tINS   RR   1        R23C7[1][A]    probe/n871_s43/F              
+  19.708   0.000   tNET   RR   1        R23C7[1][A]    probe/period_timer_4_s0/D     
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                  NODE              
+ ======== ======== ====== ==== ======== ============= ============================= 
+  37.037   37.037                                      active clock edge time       
+  37.037   0.000                                       sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R23C7[1][A]   probe/period_timer_4_s0/CLK  
+  41.367   -0.400   tSu         1        R23C7[1][A]   probe/period_timer_4_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.995%, 
+                    route: 8.080 53.945%, 
+                    tC2Q: 0.458 3.060%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path20						
+Path Summary:
+Slack             : 21.659
+Data Arrival Time : 19.708
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_8_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.690   2.563   tNET   RR   1        R22C7[1][A]    probe/n867_s43/I2             
+  19.708   1.018   tINS   RR   1        R22C7[1][A]    probe/n867_s43/F              
+  19.708   0.000   tNET   RR   1        R22C7[1][A]    probe/period_timer_8_s0/D     
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                  NODE              
+ ======== ======== ====== ==== ======== ============= ============================= 
+  37.037   37.037                                      active clock edge time       
+  37.037   0.000                                       sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R22C7[1][A]   probe/period_timer_8_s0/CLK  
+  41.367   -0.400   tSu         1        R22C7[1][A]   probe/period_timer_8_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.995%, 
+                    route: 8.080 53.945%, 
+                    tC2Q: 0.458 3.060%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path21						
+Path Summary:
+Slack             : 21.659
+Data Arrival Time : 19.708
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_23_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.690   2.563   tNET   RR   1        R22C7[0][A]    probe/n852_s43/I3             
+  19.708   1.018   tINS   RR   1        R22C7[0][A]    probe/n852_s43/F              
+  19.708   0.000   tNET   RR   1        R22C7[0][A]    probe/period_timer_23_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R22C7[0][A]   probe/period_timer_23_s0/CLK  
+  41.367   -0.400   tSu         1        R22C7[0][A]   probe/period_timer_23_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.995%, 
+                    route: 8.080 53.945%, 
+                    tC2Q: 0.458 3.060%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path22						
+Path Summary:
+Slack             : 21.659
+Data Arrival Time : 19.708
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_28_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.690   2.563   tNET   RR   1        R23C7[0][A]    probe/n847_s43/I3             
+  19.708   1.018   tINS   RR   1        R23C7[0][A]    probe/n847_s43/F              
+  19.708   0.000   tNET   RR   1        R23C7[0][A]    probe/period_timer_28_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R23C7[0][A]   probe/period_timer_28_s0/CLK  
+  41.367   -0.400   tSu         1        R23C7[0][A]   probe/period_timer_28_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.440 42.995%, 
+                    route: 8.080 53.945%, 
+                    tC2Q: 0.458 3.060%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path23						
+Path Summary:
+Slack             : 22.022
+Data Arrival Time : 19.345
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_5_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.698   2.571   tNET   RR   1        R22C8[2][A]    probe/n870_s43/I2             
+  19.345   0.647   tINS   RR   1        R22C8[2][A]    probe/n870_s43/F              
+  19.345   0.000   tNET   RR   1        R22C8[2][A]    probe/period_timer_5_s0/D     
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                  NODE              
+ ======== ======== ====== ==== ======== ============= ============================= 
+  37.037   37.037                                      active clock edge time       
+  37.037   0.000                                       sys_clk                      
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  41.767   2.642    tNET   RR   1        R22C8[2][A]   probe/period_timer_5_s0/CLK  
+  41.367   -0.400   tSu         1        R22C8[2][A]   probe/period_timer_5_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.069 41.525%, 
+                    route: 8.088 55.339%, 
+                    tC2Q: 0.458 3.136%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path24						
+Path Summary:
+Slack             : 22.022
+Data Arrival Time : 19.345
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_18_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.698   2.571   tNET   RR   1        R22C8[2][B]    probe/n857_s43/I2             
+  19.345   0.647   tINS   RR   1        R22C8[2][B]    probe/n857_s43/F              
+  19.345   0.000   tNET   RR   1        R22C8[2][B]    probe/period_timer_18_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R22C8[2][B]   probe/period_timer_18_s0/CLK  
+  41.367   -0.400   tSu         1        R22C8[2][B]   probe/period_timer_18_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.069 41.525%, 
+                    route: 8.088 55.339%, 
+                    tC2Q: 0.458 3.136%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+						Path25						
+Path Summary:
+Slack             : 22.022
+Data Arrival Time : 19.345
+Data Required Time: 41.367
+From              : probe/period_timer_21_s0
+To                : probe/period_timer_26_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+    AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE              
+ ======== ======= ====== ==== ======== ============== ============================== 
+  0.000    0.000                                       active clock edge time        
+  0.000    0.000                                       sys_clk                       
+  0.000    0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                    
+  2.088    2.088   tINS   RR   398      IOR17[A]       clk_ibuf/O                    
+  4.730    2.642   tNET   RR   1        R18C8[2][A]    probe/period_timer_21_s0/CLK  
+  5.188    0.458   tC2Q   RF   5        R18C8[2][A]    probe/period_timer_21_s0/Q    
+  6.527    1.339   tNET   FF   1        R21C8[1][B]    probe/n876_s12/I3             
+  7.545    1.018   tINS   FR   1        R21C8[1][B]    probe/n876_s12/F              
+  7.884    0.339   tNET   RR   1        R21C7[0][B]    probe/n876_s8/I0              
+  9.068    1.184   tINS   RR   1        R21C7[0][B]    probe/n876_s8/F               
+  9.407    0.339   tNET   RR   1        R21C8[0][B]    probe/n876_s5/I0              
+  10.425   1.018   tINS   RR   2        R21C8[0][B]    probe/n876_s5/F               
+  12.233   1.808   tNET   RR   1        R20C20[3][B]   probe/n876_s16/I0             
+  13.251   1.018   tINS   RR   20       R20C20[3][B]   probe/n876_s16/F              
+  14.943   1.692   tNET   RR   1        R18C17[0][A]   probe/n875_s44/I3             
+  16.127   1.184   tINS   RR   32       R18C17[0][A]   probe/n875_s44/F              
+  18.698   2.571   tNET   RR   1        R23C8[2][A]    probe/n849_s43/I3             
+  19.345   0.647   tINS   RR   1        R23C8[2][A]    probe/n849_s43/F              
+  19.345   0.000   tNET   RR   1        R23C8[2][A]    probe/period_timer_26_s0/D    
+
+Data Required Path:
+    AT     DELAY    TYPE   RF   FANOUT       LOC                   NODE              
+ ======== ======== ====== ==== ======== ============= ============================== 
+  37.037   37.037                                      active clock edge time        
+  37.037   0.000                                       sys_clk                       
+  37.037   0.000    tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  39.125   2.088    tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  41.767   2.642    tNET   RR   1        R23C8[2][A]   probe/period_timer_26_s0/CLK  
+  41.367   -0.400   tSu         1        R23C8[2][A]   probe/period_timer_26_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Setup Relationship: 37.037
+Logic Level: 7
+Arrival Clock Path delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+Arrival Data Path Delay: (cell: 6.069 41.525%, 
+                    route: 8.088 55.339%, 
+                    tC2Q: 0.458 3.136%)
+Required Clock Path Delay: (cell: 2.088 44.144%, 
+                     route: 2.642 55.856%)
+
+3.3.2 Hold Analysis Report
+Report Command:report_timing -hold -max_paths 25 -max_common_paths 1
+						Path1						
+Path Summary:
+Slack             : 0.542
+Data Arrival Time : 3.709
+Data Required Time: 3.168
+From              : reporter/conv_ack/busy_s1
+To                : reporter/conv_ack/acc_4_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE               
+ ======= ======= ====== ==== ======== ============== =============================== 
+  0.000   0.000                                       active clock edge time         
+  0.000   0.000                                       sys_clk                        
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                     
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                     
+  3.155   1.763   tNET   RR   1        R21C25[0][A]   reporter/conv_ack/busy_s1/CLK  
+  3.488   0.333   tC2Q   RR   25       R21C25[0][A]   reporter/conv_ack/busy_s1/Q    
+  3.709   0.221   tNET   RR   1        R21C25[1][B]   reporter/conv_ack/acc_4_s0/CE  
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                     NODE               
+ ======= ======= ====== ==== ======== ============== ================================ 
+  0.000   0.000                                       active clock edge time          
+  0.000   0.000                                       sys_clk                         
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                      
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                      
+  3.155   1.763   tNET   RR   1        R21C25[1][B]   reporter/conv_ack/acc_4_s0/CLK  
+  3.168   0.012   tHld        1        R21C25[1][B]   reporter/conv_ack/acc_4_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 1
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.000 0.000%, 
+                    route: 0.221 39.868%, 
+                    tC2Q: 0.333 60.132%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path2						
+Path Summary:
+Slack             : 0.542
+Data Arrival Time : 3.709
+Data Required Time: 3.168
+From              : reporter/conv_ack/busy_s1
+To                : reporter/conv_ack/acc_7_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE               
+ ======= ======= ====== ==== ======== ============== =============================== 
+  0.000   0.000                                       active clock edge time         
+  0.000   0.000                                       sys_clk                        
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                     
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                     
+  3.155   1.763   tNET   RR   1        R21C25[0][A]   reporter/conv_ack/busy_s1/CLK  
+  3.488   0.333   tC2Q   RR   25       R21C25[0][A]   reporter/conv_ack/busy_s1/Q    
+  3.709   0.221   tNET   RR   1        R21C25[1][A]   reporter/conv_ack/acc_7_s0/CE  
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                     NODE               
+ ======= ======= ====== ==== ======== ============== ================================ 
+  0.000   0.000                                       active clock edge time          
+  0.000   0.000                                       sys_clk                         
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                      
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                      
+  3.155   1.763   tNET   RR   1        R21C25[1][A]   reporter/conv_ack/acc_7_s0/CLK  
+  3.168   0.012   tHld        1        R21C25[1][A]   reporter/conv_ack/acc_7_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 1
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.000 0.000%, 
+                    route: 0.221 39.868%, 
+                    tC2Q: 0.333 60.132%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path3						
+Path Summary:
+Slack             : 0.542
+Data Arrival Time : 3.709
+Data Required Time: 3.168
+From              : reporter/conv_lux/busy_s1
+To                : reporter/conv_lux/acc_14_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                     NODE               
+ ======= ======= ====== ==== ======== ============== ================================ 
+  0.000   0.000                                       active clock edge time          
+  0.000   0.000                                       sys_clk                         
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                      
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                      
+  3.155   1.763   tNET   RR   1        R17C25[0][A]   reporter/conv_lux/busy_s1/CLK   
+  3.488   0.333   tC2Q   RR   26       R17C25[0][A]   reporter/conv_lux/busy_s1/Q     
+  3.709   0.221   tNET   RR   1        R17C25[1][A]   reporter/conv_lux/acc_14_s0/CE  
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                     NODE                
+ ======= ======= ====== ==== ======== ============== ================================= 
+  0.000   0.000                                       active clock edge time           
+  0.000   0.000                                       sys_clk                          
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                       
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                       
+  3.155   1.763   tNET   RR   1        R17C25[1][A]   reporter/conv_lux/acc_14_s0/CLK  
+  3.168   0.012   tHld        1        R17C25[1][A]   reporter/conv_lux/acc_14_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 1
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.000 0.000%, 
+                    route: 0.221 39.868%, 
+                    tC2Q: 0.333 60.132%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path4						
+Path Summary:
+Slack             : 0.641
+Data Arrival Time : 4.000
+Data Required Time: 3.359
+From              : probe/raw_15_s0
+To                : probe/lux_product_0_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT        LOC                    NODE              
+ ======= ======= ====== ==== ======== =============== ============================== 
+  0.000   0.000                                        active clock edge time        
+  0.000   0.000                                        sys_clk                       
+  0.000   0.000   tCL    RR   1        IOR17[A]        clk_ibuf/I                    
+  1.392   1.392   tINS   RR   398      IOR17[A]        clk_ibuf/O                    
+  3.155   1.763   tNET   RR   1        R23C9[1][B]     probe/raw_15_s0/CLK           
+  3.488   0.333   tC2Q   RR   6        R23C9[1][B]     probe/raw_15_s0/Q             
+  4.000   0.512   tNET   RR   1        DSP_R19[0][A]   probe/lux_product_0_s0/A[15]  
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT        LOC                   NODE             
+ ======= ======= ====== ==== ======== =============== ============================ 
+  0.000   0.000                                        active clock edge time      
+  0.000   0.000                                        sys_clk                     
+  0.000   0.000   tCL    RR   1        IOR17[A]        clk_ibuf/I                  
+  1.392   1.392   tINS   RR   398      IOR17[A]        clk_ibuf/O                  
+  3.155   1.763   tNET   RR   1        DSP_R19[0][A]   probe/lux_product_0_s0/CLK  
+  3.359   0.204   tHld        1        DSP_R19[0][A]   probe/lux_product_0_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 1
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.000 0.000%, 
+                    route: 0.512 60.568%, 
+                    tC2Q: 0.333 39.432%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path5						
+Path Summary:
+Slack             : 0.645
+Data Arrival Time : 4.004
+Data Required Time: 3.359
+From              : probe/raw_6_s0
+To                : probe/lux_product_0_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT        LOC                   NODE              
+ ======= ======= ====== ==== ======== =============== ============================= 
+  0.000   0.000                                        active clock edge time       
+  0.000   0.000                                        sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]        clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]        clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R21C10[2][A]    probe/raw_6_s0/CLK           
+  3.488   0.333   tC2Q   RR   5        R21C10[2][A]    probe/raw_6_s0/Q             
+  4.004   0.516   tNET   RR   1        DSP_R19[0][A]   probe/lux_product_0_s0/A[6]  
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT        LOC                   NODE             
+ ======= ======= ====== ==== ======== =============== ============================ 
+  0.000   0.000                                        active clock edge time      
+  0.000   0.000                                        sys_clk                     
+  0.000   0.000   tCL    RR   1        IOR17[A]        clk_ibuf/I                  
+  1.392   1.392   tINS   RR   398      IOR17[A]        clk_ibuf/O                  
+  3.155   1.763   tNET   RR   1        DSP_R19[0][A]   probe/lux_product_0_s0/CLK  
+  3.359   0.204   tHld        1        DSP_R19[0][A]   probe/lux_product_0_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 1
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.000 0.000%, 
+                    route: 0.516 60.754%, 
+                    tC2Q: 0.333 39.246%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path6						
+Path Summary:
+Slack             : 0.645
+Data Arrival Time : 4.004
+Data Required Time: 3.359
+From              : probe/raw_5_s0
+To                : probe/lux_product_0_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT        LOC                   NODE              
+ ======= ======= ====== ==== ======== =============== ============================= 
+  0.000   0.000                                        active clock edge time       
+  0.000   0.000                                        sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]        clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]        clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R21C10[1][B]    probe/raw_5_s0/CLK           
+  3.488   0.333   tC2Q   RR   5        R21C10[1][B]    probe/raw_5_s0/Q             
+  4.004   0.516   tNET   RR   1        DSP_R19[0][A]   probe/lux_product_0_s0/A[5]  
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT        LOC                   NODE             
+ ======= ======= ====== ==== ======== =============== ============================ 
+  0.000   0.000                                        active clock edge time      
+  0.000   0.000                                        sys_clk                     
+  0.000   0.000   tCL    RR   1        IOR17[A]        clk_ibuf/I                  
+  1.392   1.392   tINS   RR   398      IOR17[A]        clk_ibuf/O                  
+  3.155   1.763   tNET   RR   1        DSP_R19[0][A]   probe/lux_product_0_s0/CLK  
+  3.359   0.204   tHld        1        DSP_R19[0][A]   probe/lux_product_0_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 1
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.000 0.000%, 
+                    route: 0.516 60.754%, 
+                    tC2Q: 0.333 39.246%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path7						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : reporter/utx/baud_count_10_s2
+To                : reporter/utx/baud_count_10_s2
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                      NODE                 
+ ======= ======= ====== ==== ======== ============== =================================== 
+  0.000   0.000                                       active clock edge time             
+  0.000   0.000                                       sys_clk                            
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                         
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                         
+  3.155   1.763   tNET   RR   1        R17C42[0][A]   reporter/utx/baud_count_10_s2/CLK  
+  3.488   0.333   tC2Q   RR   3        R17C42[0][A]   reporter/utx/baud_count_10_s2/Q    
+  3.494   0.006   tNET   RR   1        R17C42[0][A]   reporter/utx/n157_s11/I2           
+  3.863   0.369   tINS   RR   1        R17C42[0][A]   reporter/utx/n157_s11/F            
+  3.863   0.000   tNET   RR   1        R17C42[0][A]   reporter/utx/baud_count_10_s2/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                      NODE                 
+ ======= ======= ====== ==== ======== ============== =================================== 
+  0.000   0.000                                       active clock edge time             
+  0.000   0.000                                       sys_clk                            
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                         
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                         
+  3.155   1.763   tNET   RR   1        R17C42[0][A]   reporter/utx/baud_count_10_s2/CLK  
+  3.155   0.000   tHld        1        R17C42[0][A]   reporter/utx/baud_count_10_s2      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path8						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : reporter/utx/state_1_s0
+To                : reporter/utx/state_1_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                   NODE              
+ ======= ======= ====== ==== ======== ============== ============================= 
+  0.000   0.000                                       active clock edge time       
+  0.000   0.000                                       sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R24C42[1][A]   reporter/utx/state_1_s0/CLK  
+  3.488   0.333   tC2Q   RR   10       R24C42[1][A]   reporter/utx/state_1_s0/Q    
+  3.494   0.006   tNET   RR   1        R24C42[1][A]   reporter/utx/n186_s10/I2     
+  3.863   0.369   tINS   RR   1        R24C42[1][A]   reporter/utx/n186_s10/F      
+  3.863   0.000   tNET   RR   1        R24C42[1][A]   reporter/utx/state_1_s0/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                   NODE              
+ ======= ======= ====== ==== ======== ============== ============================= 
+  0.000   0.000                                       active clock edge time       
+  0.000   0.000                                       sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R24C42[1][A]   reporter/utx/state_1_s0/CLK  
+  3.155   0.000   tHld        1        R24C42[1][A]   reporter/utx/state_1_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path9						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : reporter/conv_ack/sh_8_s3
+To                : reporter/conv_ack/sh_8_s3
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE               
+ ======= ======= ====== ==== ======== ============== =============================== 
+  0.000   0.000                                       active clock edge time         
+  0.000   0.000                                       sys_clk                        
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                     
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                     
+  3.155   1.763   tNET   RR   1        R23C26[0][A]   reporter/conv_ack/sh_8_s3/CLK  
+  3.488   0.333   tC2Q   RR   2        R23C26[0][A]   reporter/conv_ack/sh_8_s3/Q    
+  3.494   0.006   tNET   RR   1        R23C26[0][A]   reporter/conv_ack/n140_s6/I1   
+  3.863   0.369   tINS   RR   1        R23C26[0][A]   reporter/conv_ack/n140_s6/F    
+  3.863   0.000   tNET   RR   1        R23C26[0][A]   reporter/conv_ack/sh_8_s3/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE               
+ ======= ======= ====== ==== ======== ============== =============================== 
+  0.000   0.000                                       active clock edge time         
+  0.000   0.000                                       sys_clk                        
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                     
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                     
+  3.155   1.763   tNET   RR   1        R23C26[0][A]   reporter/conv_ack/sh_8_s3/CLK  
+  3.155   0.000   tHld        1        R23C26[0][A]   reporter/conv_ack/sh_8_s3      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path10						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : reporter/conv_ack/sh_9_s3
+To                : reporter/conv_ack/sh_9_s3
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE               
+ ======= ======= ====== ==== ======== ============== =============================== 
+  0.000   0.000                                       active clock edge time         
+  0.000   0.000                                       sys_clk                        
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                     
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                     
+  3.155   1.763   tNET   RR   1        R22C25[0][A]   reporter/conv_ack/sh_9_s3/CLK  
+  3.488   0.333   tC2Q   RR   2        R22C25[0][A]   reporter/conv_ack/sh_9_s3/Q    
+  3.494   0.006   tNET   RR   1        R22C25[0][A]   reporter/conv_ack/n139_s6/I1   
+  3.863   0.369   tINS   RR   1        R22C25[0][A]   reporter/conv_ack/n139_s6/F    
+  3.863   0.000   tNET   RR   1        R22C25[0][A]   reporter/conv_ack/sh_9_s3/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE               
+ ======= ======= ====== ==== ======== ============== =============================== 
+  0.000   0.000                                       active clock edge time         
+  0.000   0.000                                       sys_clk                        
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                     
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                     
+  3.155   1.763   tNET   RR   1        R22C25[0][A]   reporter/conv_ack/sh_9_s3/CLK  
+  3.155   0.000   tHld        1        R22C25[0][A]   reporter/conv_ack/sh_9_s3      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path11						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : reporter/conv_ack/sh_11_s3
+To                : reporter/conv_ack/sh_11_s3
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                     NODE               
+ ======= ======= ====== ==== ======== ============== ================================ 
+  0.000   0.000                                       active clock edge time          
+  0.000   0.000                                       sys_clk                         
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                      
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                      
+  3.155   1.763   tNET   RR   1        R22C24[0][A]   reporter/conv_ack/sh_11_s3/CLK  
+  3.488   0.333   tC2Q   RR   2        R22C24[0][A]   reporter/conv_ack/sh_11_s3/Q    
+  3.494   0.006   tNET   RR   1        R22C24[0][A]   reporter/conv_ack/n137_s6/I1    
+  3.863   0.369   tINS   RR   1        R22C24[0][A]   reporter/conv_ack/n137_s6/F     
+  3.863   0.000   tNET   RR   1        R22C24[0][A]   reporter/conv_ack/sh_11_s3/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                     NODE               
+ ======= ======= ====== ==== ======== ============== ================================ 
+  0.000   0.000                                       active clock edge time          
+  0.000   0.000                                       sys_clk                         
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                      
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                      
+  3.155   1.763   tNET   RR   1        R22C24[0][A]   reporter/conv_ack/sh_11_s3/CLK  
+  3.155   0.000   tHld        1        R22C24[0][A]   reporter/conv_ack/sh_11_s3      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path12						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : reporter/conv_ack/sh_13_s3
+To                : reporter/conv_ack/sh_13_s3
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                     NODE               
+ ======= ======= ====== ==== ======== ============== ================================ 
+  0.000   0.000                                       active clock edge time          
+  0.000   0.000                                       sys_clk                         
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                      
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                      
+  3.155   1.763   tNET   RR   1        R21C24[1][A]   reporter/conv_ack/sh_13_s3/CLK  
+  3.488   0.333   tC2Q   RR   2        R21C24[1][A]   reporter/conv_ack/sh_13_s3/Q    
+  3.494   0.006   tNET   RR   1        R21C24[1][A]   reporter/conv_ack/n135_s6/I1    
+  3.863   0.369   tINS   RR   1        R21C24[1][A]   reporter/conv_ack/n135_s6/F     
+  3.863   0.000   tNET   RR   1        R21C24[1][A]   reporter/conv_ack/sh_13_s3/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                     NODE               
+ ======= ======= ====== ==== ======== ============== ================================ 
+  0.000   0.000                                       active clock edge time          
+  0.000   0.000                                       sys_clk                         
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                      
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                      
+  3.155   1.763   tNET   RR   1        R21C24[1][A]   reporter/conv_ack/sh_13_s3/CLK  
+  3.155   0.000   tHld        1        R21C24[1][A]   reporter/conv_ack/sh_13_s3      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path13						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : reporter/conv_lux/sh_0_s3
+To                : reporter/conv_lux/sh_0_s3
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE               
+ ======= ======= ====== ==== ======== ============== =============================== 
+  0.000   0.000                                       active clock edge time         
+  0.000   0.000                                       sys_clk                        
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                     
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                     
+  3.155   1.763   tNET   RR   1        R18C31[1][A]   reporter/conv_lux/sh_0_s3/CLK  
+  3.488   0.333   tC2Q   RR   2        R18C31[1][A]   reporter/conv_lux/sh_0_s3/Q    
+  3.494   0.006   tNET   RR   1        R18C31[1][A]   reporter/conv_lux/n148_s5/I1   
+  3.863   0.369   tINS   RR   1        R18C31[1][A]   reporter/conv_lux/n148_s5/F    
+  3.863   0.000   tNET   RR   1        R18C31[1][A]   reporter/conv_lux/sh_0_s3/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                    NODE               
+ ======= ======= ====== ==== ======== ============== =============================== 
+  0.000   0.000                                       active clock edge time         
+  0.000   0.000                                       sys_clk                        
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I                     
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O                     
+  3.155   1.763   tNET   RR   1        R18C31[1][A]   reporter/conv_lux/sh_0_s3/CLK  
+  3.155   0.000   tHld        1        R18C31[1][A]   reporter/conv_lux/sh_0_s3      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path14						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/timer_4_s1
+To                : probe/timer_4_s1
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R20C14[1][A]   probe/timer_4_s1/CLK    
+  3.488   0.333   tC2Q   RR   7        R20C14[1][A]   probe/timer_4_s1/Q      
+  3.494   0.006   tNET   RR   1        R20C14[1][A]   probe/n919_s43/I2       
+  3.863   0.369   tINS   RR   1        R20C14[1][A]   probe/n919_s43/F        
+  3.863   0.000   tNET   RR   1        R20C14[1][A]   probe/timer_4_s1/D      
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R20C14[1][A]   probe/timer_4_s1/CLK    
+  3.155   0.000   tHld        1        R20C14[1][A]   probe/timer_4_s1        
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path15						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/timer_11_s1
+To                : probe/timer_11_s1
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R18C10[0][A]   probe/timer_11_s1/CLK   
+  3.488   0.333   tC2Q   RR   4        R18C10[0][A]   probe/timer_11_s1/Q     
+  3.494   0.006   tNET   RR   1        R18C10[0][A]   probe/n912_s43/I2       
+  3.863   0.369   tINS   RR   1        R18C10[0][A]   probe/n912_s43/F        
+  3.863   0.000   tNET   RR   1        R18C10[0][A]   probe/timer_11_s1/D     
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R18C10[0][A]   probe/timer_11_s1/CLK   
+  3.155   0.000   tHld        1        R18C10[0][A]   probe/timer_11_s1       
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path16						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/timer_22_s1
+To                : probe/timer_22_s1
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R18C13[1][A]   probe/timer_22_s1/CLK   
+  3.488   0.333   tC2Q   RR   7        R18C13[1][A]   probe/timer_22_s1/Q     
+  3.494   0.006   tNET   RR   1        R18C13[1][A]   probe/n901_s43/I0       
+  3.863   0.369   tINS   RR   1        R18C13[1][A]   probe/n901_s43/F        
+  3.863   0.000   tNET   RR   1        R18C13[1][A]   probe/timer_22_s1/D     
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R18C13[1][A]   probe/timer_22_s1/CLK   
+  3.155   0.000   tHld        1        R18C13[1][A]   probe/timer_22_s1       
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path17						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/timer_31_s1
+To                : probe/timer_31_s1
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R18C10[1][A]   probe/timer_31_s1/CLK   
+  3.488   0.333   tC2Q   RR   2        R18C10[1][A]   probe/timer_31_s1/Q     
+  3.494   0.006   tNET   RR   1        R18C10[1][A]   probe/n892_s46/I2       
+  3.863   0.369   tINS   RR   1        R18C10[1][A]   probe/n892_s46/F        
+  3.863   0.000   tNET   RR   1        R18C10[1][A]   probe/timer_31_s1/D     
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R18C10[1][A]   probe/timer_31_s1/CLK   
+  3.155   0.000   tHld        1        R18C10[1][A]   probe/timer_31_s1       
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path18						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/ret_1_s1
+To                : probe/ret_1_s1
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R18C19[0][A]   probe/ret_1_s1/CLK      
+  3.488   0.333   tC2Q   RR   3        R18C19[0][A]   probe/ret_1_s1/Q        
+  3.494   0.006   tNET   RR   1        R18C19[0][A]   probe/n934_s59/I2       
+  3.863   0.369   tINS   RR   1        R18C19[0][A]   probe/n934_s59/F        
+  3.863   0.000   tNET   RR   1        R18C19[0][A]   probe/ret_1_s1/D        
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R18C19[0][A]   probe/ret_1_s1/CLK      
+  3.155   0.000   tHld        1        R18C19[0][A]   probe/ret_1_s1          
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path19						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/ret_3_s1
+To                : probe/ret_3_s1
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R20C19[0][A]   probe/ret_3_s1/CLK      
+  3.488   0.333   tC2Q   RR   3        R20C19[0][A]   probe/ret_3_s1/Q        
+  3.494   0.006   tNET   RR   1        R20C19[0][A]   probe/n932_s75/I0       
+  3.863   0.369   tINS   RR   1        R20C19[0][A]   probe/n932_s75/F        
+  3.863   0.000   tNET   RR   1        R20C19[0][A]   probe/ret_3_s1/D        
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                 NODE           
+ ======= ======= ====== ==== ======== ============== ======================== 
+  0.000   0.000                                       active clock edge time  
+  0.000   0.000                                       sys_clk                 
+  0.000   0.000   tCL    RR   1        IOR17[A]       clk_ibuf/I              
+  1.392   1.392   tINS   RR   398      IOR17[A]       clk_ibuf/O              
+  3.155   1.763   tNET   RR   1        R20C19[0][A]   probe/ret_3_s1/CLK      
+  3.155   0.000   tHld        1        R20C19[0][A]   probe/ret_3_s1          
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path20						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/period_timer_0_s0
+To                : probe/period_timer_0_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE              
+ ======= ======= ====== ==== ======== ============= ============================= 
+  0.000   0.000                                      active clock edge time       
+  0.000   0.000                                      sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R24C8[0][A]   probe/period_timer_0_s0/CLK  
+  3.488   0.333   tC2Q   RR   4        R24C8[0][A]   probe/period_timer_0_s0/Q    
+  3.494   0.006   tNET   RR   1        R24C8[0][A]   probe/n875_s43/I0            
+  3.863   0.369   tINS   RR   1        R24C8[0][A]   probe/n875_s43/F             
+  3.863   0.000   tNET   RR   1        R24C8[0][A]   probe/period_timer_0_s0/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE              
+ ======= ======= ====== ==== ======== ============= ============================= 
+  0.000   0.000                                      active clock edge time       
+  0.000   0.000                                      sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R24C8[0][A]   probe/period_timer_0_s0/CLK  
+  3.155   0.000   tHld        1        R24C8[0][A]   probe/period_timer_0_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path21						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/period_timer_4_s0
+To                : probe/period_timer_4_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE              
+ ======= ======= ====== ==== ======== ============= ============================= 
+  0.000   0.000                                      active clock edge time       
+  0.000   0.000                                      sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R23C7[1][A]   probe/period_timer_4_s0/CLK  
+  3.488   0.333   tC2Q   RR   2        R23C7[1][A]   probe/period_timer_4_s0/Q    
+  3.494   0.006   tNET   RR   1        R23C7[1][A]   probe/n871_s43/I2            
+  3.863   0.369   tINS   RR   1        R23C7[1][A]   probe/n871_s43/F             
+  3.863   0.000   tNET   RR   1        R23C7[1][A]   probe/period_timer_4_s0/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE              
+ ======= ======= ====== ==== ======== ============= ============================= 
+  0.000   0.000                                      active clock edge time       
+  0.000   0.000                                      sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R23C7[1][A]   probe/period_timer_4_s0/CLK  
+  3.155   0.000   tHld        1        R23C7[1][A]   probe/period_timer_4_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path22						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/period_timer_7_s0
+To                : probe/period_timer_7_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE              
+ ======= ======= ====== ==== ======== ============= ============================= 
+  0.000   0.000                                      active clock edge time       
+  0.000   0.000                                      sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R22C8[0][A]   probe/period_timer_7_s0/CLK  
+  3.488   0.333   tC2Q   RR   3        R22C8[0][A]   probe/period_timer_7_s0/Q    
+  3.494   0.006   tNET   RR   1        R22C8[0][A]   probe/n868_s43/I2            
+  3.863   0.369   tINS   RR   1        R22C8[0][A]   probe/n868_s43/F             
+  3.863   0.000   tNET   RR   1        R22C8[0][A]   probe/period_timer_7_s0/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE              
+ ======= ======= ====== ==== ======== ============= ============================= 
+  0.000   0.000                                      active clock edge time       
+  0.000   0.000                                      sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R22C8[0][A]   probe/period_timer_7_s0/CLK  
+  3.155   0.000   tHld        1        R22C8[0][A]   probe/period_timer_7_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path23						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/period_timer_8_s0
+To                : probe/period_timer_8_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE              
+ ======= ======= ====== ==== ======== ============= ============================= 
+  0.000   0.000                                      active clock edge time       
+  0.000   0.000                                      sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R22C7[1][A]   probe/period_timer_8_s0/CLK  
+  3.488   0.333   tC2Q   RR   8        R22C7[1][A]   probe/period_timer_8_s0/Q    
+  3.494   0.006   tNET   RR   1        R22C7[1][A]   probe/n867_s43/I0            
+  3.863   0.369   tINS   RR   1        R22C7[1][A]   probe/n867_s43/F             
+  3.863   0.000   tNET   RR   1        R22C7[1][A]   probe/period_timer_8_s0/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                  NODE              
+ ======= ======= ====== ==== ======== ============= ============================= 
+  0.000   0.000                                      active clock edge time       
+  0.000   0.000                                      sys_clk                      
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                   
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                   
+  3.155   1.763   tNET   RR   1        R22C7[1][A]   probe/period_timer_8_s0/CLK  
+  3.155   0.000   tHld        1        R22C7[1][A]   probe/period_timer_8_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path24						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/period_timer_12_s0
+To                : probe/period_timer_12_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                   NODE              
+ ======= ======= ====== ==== ======== ============= ============================== 
+  0.000   0.000                                      active clock edge time        
+  0.000   0.000                                      sys_clk                       
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  3.155   1.763   tNET   RR   1        R21C7[1][A]   probe/period_timer_12_s0/CLK  
+  3.488   0.333   tC2Q   RR   2        R21C7[1][A]   probe/period_timer_12_s0/Q    
+  3.494   0.006   tNET   RR   1        R21C7[1][A]   probe/n863_s43/I2             
+  3.863   0.369   tINS   RR   1        R21C7[1][A]   probe/n863_s43/F              
+  3.863   0.000   tNET   RR   1        R21C7[1][A]   probe/period_timer_12_s0/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                   NODE              
+ ======= ======= ====== ==== ======== ============= ============================== 
+  0.000   0.000                                      active clock edge time        
+  0.000   0.000                                      sys_clk                       
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  3.155   1.763   tNET   RR   1        R21C7[1][A]   probe/period_timer_12_s0/CLK  
+  3.155   0.000   tHld        1        R21C7[1][A]   probe/period_timer_12_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+						Path25						
+Path Summary:
+Slack             : 0.708
+Data Arrival Time : 3.863
+Data Required Time: 3.155
+From              : probe/period_timer_25_s0
+To                : probe/period_timer_25_s0
+Launch Clk        : sys_clk:[R]
+Latch Clk         : sys_clk:[R]
+
+Data Arrival Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                   NODE              
+ ======= ======= ====== ==== ======== ============= ============================== 
+  0.000   0.000                                      active clock edge time        
+  0.000   0.000                                      sys_clk                       
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  3.155   1.763   tNET   RR   1        R22C8[1][A]   probe/period_timer_25_s0/CLK  
+  3.488   0.333   tC2Q   RR   5        R22C8[1][A]   probe/period_timer_25_s0/Q    
+  3.494   0.006   tNET   RR   1        R22C8[1][A]   probe/n850_s43/I0             
+  3.863   0.369   tINS   RR   1        R22C8[1][A]   probe/n850_s43/F              
+  3.863   0.000   tNET   RR   1        R22C8[1][A]   probe/period_timer_25_s0/D    
+
+Data Required Path:
+   AT     DELAY   TYPE   RF   FANOUT       LOC                   NODE              
+ ======= ======= ====== ==== ======== ============= ============================== 
+  0.000   0.000                                      active clock edge time        
+  0.000   0.000                                      sys_clk                       
+  0.000   0.000   tCL    RR   1        IOR17[A]      clk_ibuf/I                    
+  1.392   1.392   tINS   RR   398      IOR17[A]      clk_ibuf/O                    
+  3.155   1.763   tNET   RR   1        R22C8[1][A]   probe/period_timer_25_s0/CLK  
+  3.155   0.000   tHld        1        R22C8[1][A]   probe/period_timer_25_s0      
+
+Path Statistics:
+Clock Skew: 0.000
+Hold Relationship: 0.000
+Logic Level: 2
+Arrival Clock Path delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+Arrival Data Path Delay: (cell: 0.369 52.094%, 
+                    route: 0.006 0.847%, 
+                    tC2Q: 0.333 47.059%)
+Required Clock Path Delay: (cell: 1.392 44.120%, 
+                     route: 1.763 55.880%)
+
+3.3.3 Recovery Analysis Report
+Report Command:report_timing -recovery -max_paths 25 -max_common_paths 1
+No recovery paths to report!
+3.3.4 Removal Analysis Report
+Report Command:report_timing -removal -max_paths 25 -max_common_paths 1
+No removal paths to report!
+3.4 Minimum Pulse Width Report
+Report Command:report_min_pulse_width -nworst 10 -detail
+
+								MPW1
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        power_on_14_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  18.518   0.000               active clock edge time  
+  18.518   0.000               sys_clk                 
+  18.518   0.000   tCL    FF   clk_ibuf/I              
+  20.832   2.314   tINS   FF   clk_ibuf/O              
+  23.476   2.644   tNET   FF   power_on_14_s0/CLK      
+
+Early clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  37.037   0.000               active clock edge time  
+  37.037   0.000               sys_clk                 
+  37.037   0.000   tCL    RR   clk_ibuf/I              
+  38.429   1.392   tINS   RR   clk_ibuf/O              
+  40.192   1.763   tNET   RR   power_on_14_s0/CLK      
+
+								MPW2
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        power_on_12_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  18.518   0.000               active clock edge time  
+  18.518   0.000               sys_clk                 
+  18.518   0.000   tCL    FF   clk_ibuf/I              
+  20.832   2.314   tINS   FF   clk_ibuf/O              
+  23.476   2.644   tNET   FF   power_on_12_s0/CLK      
+
+Early clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  37.037   0.000               active clock edge time  
+  37.037   0.000               sys_clk                 
+  37.037   0.000   tCL    RR   clk_ibuf/I              
+  38.429   1.392   tINS   RR   clk_ibuf/O              
+  40.192   1.763   tNET   RR   power_on_12_s0/CLK      
+
+								MPW3
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        power_on_8_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  18.518   0.000               active clock edge time  
+  18.518   0.000               sys_clk                 
+  18.518   0.000   tCL    FF   clk_ibuf/I              
+  20.832   2.314   tINS   FF   clk_ibuf/O              
+  23.476   2.644   tNET   FF   power_on_8_s0/CLK       
+
+Early clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  37.037   0.000               active clock edge time  
+  37.037   0.000               sys_clk                 
+  37.037   0.000   tCL    RR   clk_ibuf/I              
+  38.429   1.392   tINS   RR   clk_ibuf/O              
+  40.192   1.763   tNET   RR   power_on_8_s0/CLK       
+
+								MPW4
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        power_on_0_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  18.518   0.000               active clock edge time  
+  18.518   0.000               sys_clk                 
+  18.518   0.000   tCL    FF   clk_ibuf/I              
+  20.832   2.314   tINS   FF   clk_ibuf/O              
+  23.476   2.644   tNET   FF   power_on_0_s0/CLK       
+
+Early clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  37.037   0.000               active clock edge time  
+  37.037   0.000               sys_clk                 
+  37.037   0.000   tCL    RR   clk_ibuf/I              
+  38.429   1.392   tINS   RR   clk_ibuf/O              
+  40.192   1.763   tNET   RR   power_on_0_s0/CLK       
+
+								MPW5
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        hb_9_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  18.518   0.000               active clock edge time  
+  18.518   0.000               sys_clk                 
+  18.518   0.000   tCL    FF   clk_ibuf/I              
+  20.832   2.314   tINS   FF   clk_ibuf/O              
+  23.476   2.644   tNET   FF   hb_9_s0/CLK             
+
+Early clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  37.037   0.000               active clock edge time  
+  37.037   0.000               sys_clk                 
+  37.037   0.000   tCL    RR   clk_ibuf/I              
+  38.429   1.392   tINS   RR   clk_ibuf/O              
+  40.192   1.763   tNET   RR   hb_9_s0/CLK             
+
+								MPW6
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        probe/period_timer_14_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF               NODE              
+ ======== ======= ====== ==== ============================== 
+  18.518   0.000               active clock edge time        
+  18.518   0.000               sys_clk                       
+  18.518   0.000   tCL    FF   clk_ibuf/I                    
+  20.832   2.314   tINS   FF   clk_ibuf/O                    
+  23.476   2.644   tNET   FF   probe/period_timer_14_s0/CLK  
+
+Early clock Path:
+    AT     DELAY   TYPE   RF               NODE              
+ ======== ======= ====== ==== ============================== 
+  37.037   0.000               active clock edge time        
+  37.037   0.000               sys_clk                       
+  37.037   0.000   tCL    RR   clk_ibuf/I                    
+  38.429   1.392   tINS   RR   clk_ibuf/O                    
+  40.192   1.763   tNET   RR   probe/period_timer_14_s0/CLK  
+
+								MPW7
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        probe/first_addr_1_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF             NODE             
+ ======== ======= ====== ==== =========================== 
+  18.518   0.000               active clock edge time     
+  18.518   0.000               sys_clk                    
+  18.518   0.000   tCL    FF   clk_ibuf/I                 
+  20.832   2.314   tINS   FF   clk_ibuf/O                 
+  23.476   2.644   tNET   FF   probe/first_addr_1_s0/CLK  
+
+Early clock Path:
+    AT     DELAY   TYPE   RF             NODE             
+ ======== ======= ====== ==== =========================== 
+  37.037   0.000               active clock edge time     
+  37.037   0.000               sys_clk                    
+  37.037   0.000   tCL    RR   clk_ibuf/I                 
+  38.429   1.392   tINS   RR   clk_ibuf/O                 
+  40.192   1.763   tNET   RR   probe/first_addr_1_s0/CLK  
+
+								MPW8
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        reporter/done_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  18.518   0.000               active clock edge time  
+  18.518   0.000               sys_clk                 
+  18.518   0.000   tCL    FF   clk_ibuf/I              
+  20.832   2.314   tINS   FF   clk_ibuf/O              
+  23.476   2.644   tNET   FF   reporter/done_s0/CLK    
+
+Early clock Path:
+    AT     DELAY   TYPE   RF            NODE           
+ ======== ======= ====== ==== ======================== 
+  37.037   0.000               active clock edge time  
+  37.037   0.000               sys_clk                 
+  37.037   0.000   tCL    RR   clk_ibuf/I              
+  38.429   1.392   tINS   RR   clk_ibuf/O              
+  40.192   1.763   tNET   RR   reporter/done_s0/CLK    
+
+								MPW9
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        reporter/uart_byte_0_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF              NODE              
+ ======== ======= ====== ==== ============================= 
+  18.518   0.000               active clock edge time       
+  18.518   0.000               sys_clk                      
+  18.518   0.000   tCL    FF   clk_ibuf/I                   
+  20.832   2.314   tINS   FF   clk_ibuf/O                   
+  23.476   2.644   tNET   FF   reporter/uart_byte_0_s0/CLK  
+
+Early clock Path:
+    AT     DELAY   TYPE   RF              NODE              
+ ======== ======= ====== ==== ============================= 
+  37.037   0.000               active clock edge time       
+  37.037   0.000               sys_clk                      
+  37.037   0.000   tCL    RR   clk_ibuf/I                   
+  38.429   1.392   tINS   RR   clk_ibuf/O                   
+  40.192   1.763   tNET   RR   reporter/uart_byte_0_s0/CLK  
+
+								MPW10
+MPW Summary:
+Slack:          15.465
+Actual Width:   16.715
+Required Width: 1.250
+Type:           Low Pulse Width
+Clock:          sys_clk
+Objects:        probe/first_addr_2_s0
+
+Late clock Path:
+    AT     DELAY   TYPE   RF             NODE             
+ ======== ======= ====== ==== =========================== 
+  18.518   0.000               active clock edge time     
+  18.518   0.000               sys_clk                    
+  18.518   0.000   tCL    FF   clk_ibuf/I                 
+  20.832   2.314   tINS   FF   clk_ibuf/O                 
+  23.476   2.644   tNET   FF   probe/first_addr_2_s0/CLK  
+
+Early clock Path:
+    AT     DELAY   TYPE   RF             NODE             
+ ======== ======= ====== ==== =========================== 
+  37.037   0.000               active clock edge time     
+  37.037   0.000               sys_clk                    
+  37.037   0.000   tCL    RR   clk_ibuf/I                 
+  38.429   1.392   tINS   RR   clk_ibuf/O                 
+  40.192   1.763   tNET   RR   probe/first_addr_2_s0/CLK  
+
+3.5 High Fanout Nets Report
+Report Command:report_high_fanout_nets -max_nets 10
+  FANOUT      NET NAME       WORST SLACK   MAX DELAY  
+ ======== ================= ============= =========== 
+  398      clk_d             18.844        2.644      
+  319      power_on_14_6     26.917        2.814      
+  70       reporter/idx[1]   19.461        3.937      
+  65       reporter/idx[2]   19.472        4.987      
+  64       probe/st[2]       25.360        3.634      
+  64       reporter/idx[0]   20.179        3.475      
+  61       probe/st[1]       25.507        2.291      
+  58       probe/st[0]       25.604        2.875      
+  51       probe/st[4]       27.013        2.891      
+  51       probe/st[3]       26.536        2.836      
+
+3.6 Route Congestions Report
+Report Command:report_route_congestion -max_grids 10
+  GRID LOC   ROUTE CONGESTIONS  
+ ========== =================== 
+  R22C35     0.583              
+  R20C31     0.514              
+  R21C36     0.500              
+  R22C34     0.500              
+  R20C37     0.500              
+  R21C17     0.500              
+  R21C33     0.486              
+  R20C36     0.472              
+  R20C38     0.472              
+  R21C28     0.458              
+
+3.7 Timing Exceptions Report
+3.7.1 Setup Analysis Report
+Report Command:report_exceptions -setup -max_paths 5 -max_common_paths 1
+No timing exceptions to report!
+
+3.7.2 Hold Analysis Report
+Report Command:report_exceptions -hold -max_paths 5 -max_common_paths 1
+No timing exceptions to report!
+
+3.7.3 Recovery Analysis Report
+Report Command:report_exceptions -recovery -max_paths 5 -max_common_paths 1
+No timing exceptions to report!
+
+3.7.4 Removal Analysis Report
+Report Command:report_exceptions -removal -max_paths 5 -max_common_paths 1
+No timing exceptions to report!
+
+3.8 Timing Constraints Report
+  SDC Command Type    State                          Detail Command                         
+ ================== ========= ============================================================= 
+  TC_CLOCK           Actived   create_clock -name sys_clk -period 37.037 [get_ports {clk}]  
+  TC_FALSE_PATH      Actived   set_false_path -from [get_ports {scl sda}]                   
+  TC_FALSE_PATH      Actived   set_false_path -to [get_ports {scl sda ser_tx led[*]}]       
+
