@@ -4,6 +4,14 @@
 // Low-level I2C Master controller.
 // At 27 MHz, 100 kHz I2C clock = 270 system cycles.
 // Quarter-cycle timer = 67 cycles (270 / 4).
+//
+// One command per start_cmd pulse: START, STOP, WRITE (8 bits + slave ACK -> ack_error),
+// READ_ACK / READ_NACK (8 bits + master ACK/NACK -> dout). `done` pulses when finished.
+// Every bit takes 4 phases of a quarter period:
+//   phase 0: SCL low, SDA changes   phase 1: SCL high
+//   phase 2: SCL high, SDA sampled  phase 3: SCL low
+// SDA is open drain (sda_oe=1 pulls low). `scl` is the logical level; the top level
+// turns it into open drain too (scl=0 -> pull low, scl=1 -> release).
 module i2c_master #(
     parameter integer CLK_HZ = 27000000,
     parameter integer I2C_SPEED = 100000

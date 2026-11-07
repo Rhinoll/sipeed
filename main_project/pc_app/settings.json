@@ -9,5 +9,9 @@
     "Hysteresis": 3,
     "MaxStepPerUpdate": 5,
     "MinIntervalMs": 250,
-    "NoDataTimeoutSec": 5
+    "NoDataTimeoutSec": 5,
+    "_comment_firmware": "Board connected but no LUX lines (Flash holds another design) -> load Bitstream into SRAM via GOWIN programmer_cli. Programmer: auto | path to programmer_cli.exe / its folder / GOWIN root.",
+    "AutoLoadFirmware": true,
+    "Bitstream": "..\\src\\impl_meter\\pnr\\light_meter.fs",
+    "Programmer": "auto"
 }

@@ -1,24 +1,29 @@
-# Writes the light meter into the FPGA's embedded Flash: it then starts on every power-up
-# (any USB port / charger). After this the laptop only needs the PC app, not GOWIN.
-#   .\load_flash.ps1                -> light meter
-#   .\load_flash.ps1 -Target probe  -> wiring probe (normally not needed)
+# Writes a bitstream into the FPGA's embedded Flash: it then starts on every power-up.
+# !!! This REPLACES whatever is in Flash now (currently: the test_project button counter). !!!
+#   .\load_flash.ps1                  -> light meter (asks for confirmation)
+#   .\load_flash.ps1 -Force           -> no confirmation
+#   .\load_flash.ps1 -Target probe    -> wiring probe (normally not needed)
 param(
     [ValidateSet('meter', 'probe')][string]$Target = 'meter',
-    [int]$Location = 4625,
-    [string]$GowinRoot = 'C:\Gowin\Gowin_V1.9.12.04_x64'
+    [int]$Location = 0,                 # 0 = auto-detect
+    [string]$Programmer = 'auto',
+    [switch]$Force
 )
 $ErrorActionPreference = 'Stop'
-$programmer = Join-Path $GowinRoot 'Programmer\bin\programmer_cli.exe'
+$root = Split-Path $PSScriptRoot -Parent
+Import-Module (Join-Path $root 'pc_app\GowinTools.psm1') -Force
+
 $name = @{ meter = 'light_meter'; probe = 'sensor_probe' }[$Target]
-$bitstream = Join-Path (Split-Path $PSScriptRoot -Parent) "src\impl_$Target\pnr\$name.fs"
-if (!(Test-Path -LiteralPath $programmer)) { throw "Programmer not found: $programmer" }
+$bitstream = Join-Path $root "src\impl_$Target\pnr\$name.fs"
 if (!(Test-Path -LiteralPath $bitstream)) { throw "Build first: .\build.ps1 -Target $Target" }
 
-# Operation 5 = embFlash Erase,Program (verified with test_project)
-Push-Location (Split-Path -Parent $programmer)
-try {
-    & $programmer --device GW1NR-9C --operation_index 5 --cable-index 4 --location $Location --frequency 2.5MHz --fsFile $bitstream
-    if ($LASTEXITCODE -ne 0) { throw "Programmer exited with code $LASTEXITCODE." }
-} finally {
-    Pop-Location
+if (-not $Force) {
+    $a = Read-Host "Write $name into Flash? The current Flash design will be erased. Type YES to continue"
+    if ($a -ne 'YES') { 'Cancelled.'; return }
 }
+"Writing $name into embedded Flash (takes ~10 s)..."
+$r = Invoke-BitstreamLoad -Bitstream $bitstream -Target flash -Programmer $Programmer -Location $Location
+$r.Summary
+"Programmer: $($r.Programmer); JTAG USB location: $($r.Location)"
+if (-not $r.Success) { throw 'Flash write failed.' }
+'Done. The design now starts automatically on power-up.'

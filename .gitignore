@@ -11,6 +11,9 @@
 *.tr.html
 impl/temp/
 */src/impl/temp/
+# GOWIN IDE builds/settings of main_project (script builds go to src/impl_meter, src/impl_probe)
+main_project/src/impl/
+main_project/src/impl.ide-parked/
 
 # Simulation artifacts (sim_out/*.png and uart_log.txt are kept: screen previews + PC test input)
 *.ppm

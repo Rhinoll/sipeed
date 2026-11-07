@@ -20,6 +20,12 @@ function Get-DefaultSettings {
         MaxStepPerUpdate  = 5        # smooth fades: at most this many points per update
         MinIntervalMs     = 250      # minimum time between brightness writes (ddc: at least 1000)
         NoDataTimeoutSec  = 5        # reconnect if no line arrives for this long
+        # The light meter lives in SRAM (Flash keeps another design), so after every power-up
+        # the board must be re-programmed. If the board is connected but sends no LUX lines,
+        # load this bitstream into SRAM automatically (needs GOWIN programmer_cli.exe).
+        AutoLoadFirmware  = $true
+        Bitstream         = '..\src\impl_meter\pnr\light_meter.fs'   # relative to pc_app
+        Programmer        = 'auto'   # programmer_cli.exe path, its folder, a GOWIN root, or 'auto'
     }
 }
 
@@ -29,7 +35,7 @@ function Import-Settings {
     if ($Path -and (Test-Path -LiteralPath $Path)) {
         $json = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
         foreach ($p in $json.PSObject.Properties) {
-            if ($p.Name -like '_*') { continue }   # "_comment" keys
+            if ($p.Name -like '_*') { continue }   # "_comment" / "_help..." keys
             if ($s.PSObject.Properties.Name -contains $p.Name) { $s.($p.Name) = $p.Value }
             else { Write-Warning "settings.json: unknown key '$($p.Name)' ignored" }
         }
@@ -294,6 +300,19 @@ function Get-BoardPortCandidates {
     @($ranked | Sort-Object -Property @{Expression = 'Score'; Descending = $true }, Port | ForEach-Object Port)
 }
 
+# Only ports that look like a Tang Nano 9K (BL702 bridge, VID_0403 PID_6010)
+function Get-BoardPorts {
+    param($PnpDevices = $null)
+    if ($null -eq $PnpDevices) {
+        $PnpDevices = @(Get-CimInstance Win32_PnPEntity -ErrorAction SilentlyContinue |
+                        Where-Object { $_.Name -match '\(COM\d+\)' })
+    }
+    @(foreach ($d in $PnpDevices) {
+        $m = [regex]::Match([string]$d.Name, '\((COM\d+)\)')
+        if ($m.Success -and ([string]$d.PNPDeviceID -match 'VID_0403[&+]PID_6010')) { $m.Groups[1].Value }
+    })
+}
+
 # The board's USB-UART bridge (BL702) keeps a backlog (~5 KB, 190 lines = ~50 s) of lines
 # sent while no program had the port open, and dumps it a few ms AFTER the port is opened.
 # Reading it would apply minute-old light values, so drop everything until the stream is live
@@ -333,7 +352,9 @@ function Test-LuxPort {
 function Find-LightMeterPort {
     param([string]$Preferred = 'auto')
     if ($Preferred -and $Preferred -ne 'auto') { return $Preferred }
-    $candidates = Get-BoardPortCandidates
+    # @() is essential: a one-element result would be unrolled into a plain string and
+    # "+=" below would then concatenate strings ("COM5COM7") instead of adding ports
+    $candidates = @(Get-BoardPortCandidates)
     $all = @([System.IO.Ports.SerialPort]::GetPortNames() | Sort-Object -Unique)
     foreach ($p in $all) { if ($candidates -notcontains $p) { $candidates += $p } }
     foreach ($p in $candidates) {

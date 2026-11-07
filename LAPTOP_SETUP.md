@@ -1,42 +1,76 @@
 > **ВАЖНО**: Обновлять этот список при добавлении в проект любого нового инструмента или зависимости.
 
-# Перенос проекта на ноутбук: что установить
+# Перенос проекта на ноутбук: что скопировать и установить
 
-Нужен ли тебе GOWIN на ноутбуке, зависит от того, что ты собираешься там делать.
+Сейчас прошивка измерителя работает из **SRAM**, а во Flash остаётся тестовый счётчик. Поэтому ноутбуку, кроме программы автояркости, нужен **GOWIN Programmer**: программа сама загружает им прошивку после каждого подключения платы. Если когда-нибудь записать измеритель во Flash, Programmer на ноутбуке станет не нужен (см. конец файла).
 
-## Вариант A — только пользоваться (рекомендуется)
+---
 
-Прошивка измерителя один раз записывается во **Flash** платы с этого ПК (`main_project\scripts\load_flash.ps1`). После этого плата сама стартует от любого USB.
+## Вариант A — пользоваться (автояркость)
 
-| Что | Нужно? | Откуда |
-|---|---|---|
-| Windows 10/11 | ✅ | — |
-| Windows PowerShell 5.1 | ✅ уже встроен | — |
-| Драйвер COM-порта платы (FTDI VCP) | ✅ обычно ставится автоматически через Windows Update при первом подключении | если в Диспетчере устройств нет «USB Serial Port (COMx)»: драйвер **VCP** с сайта FTDI (ftdichip.com → Drivers → VCP Drivers) |
-| Папка `main_project\pc_app` | ✅ | из git или просто скопировать |
-| Python, модули, GOWIN, Icarus | ❌ | — |
+### Шаг 1. Скопировать файлы
+Удобнее всего скопировать **весь репозиторий** в любую папку, например `C:\SiPeed`:
+- через git: `git clone git@github.com:Rhinoll/sipeed.git C:\SiPeed` (нужен Git и SSH-ключ GitHub);
+- или GitHub → Code → **Download ZIP** и распаковать;
+- или просто скопировать папку `C:\VSCodeProjects\SiPeed` на флешку.
 
-Запуск: `main_project\pc_app\Start-AutoBrightness.bat`. Для автозапуска: `Install-Autostart.bat`.
+Минимальный набор, если копировать вручную (структуру папок сохранить!):
+```
+<папка>\main_project\pc_app\                              вся папка
+<папка>\main_project\src\impl_meter\pnr\light_meter.fs    прошивка измерителя
+```
+Программа ищет прошивку по пути `..\src\impl_meter\pnr\light_meter.fs` относительно `pc_app`. Другой путь можно задать в `pc_app\settings.json` → `Bitstream`.
 
-Проверка драйвера в PowerShell (плата подключена):
+### Шаг 2. Установить
+| # | Что | Нужно? | Где взять / как |
+|---|---|---|---|
+| 1 | Windows 10/11 + PowerShell 5.1 | ✅ уже есть | встроен в Windows |
+| 2 | **GOWIN Programmer** | ✅ для загрузки прошивки | **проще всего:** архив Programmer с официального сервера Sipeed (dl.sipeed.com → TANG → programmer, на этом ПК проверялся 1.9.11.02). Распаковать в `C:\Gowin\`, чтобы получилось `C:\Gowin\<папка>\Programmer\bin\programmer_cli.exe`. **Или** полный GOWIN EDA (gowinsemi.com) в `C:\Gowin\…` |
+| 3 | Драйвер COM/JTAG платы (FTDI) | ✅ обычно ставится сам | при первом подключении Windows Update ставит драйвер FTDI. Если в Диспетчере устройств нет «USB Serial Port (COMx)» и «USB Serial Converter A/B», скачать **VCP**-драйвер с сайта FTDI (ftdichip.com → Drivers → VCP Drivers) |
+| 4 | Python, модули, Icarus, лицензия GOWIN | ❌ не нужны | — |
+
+Programmer ищется автоматически в `C:\Gowin\*\Programmer\bin\`, `Program Files\Gowin\…`, `D:\Gowin\…`. Если он в другом месте, указать в `settings.json`: `"Programmer": "D:\\Tools\\Programmer\\bin\\programmer_cli.exe"`.
+
+### Шаг 3. Проверить (плата подключена)
 ```powershell
+# COM-порт платы: ожидается "USB Serial Port (COMx)" с VID_0403+PID_6010
 Get-CimInstance Win32_PnPEntity | Where-Object Name -match '\(COM\d+\)' | Select-Object Name, PNPDeviceID
 ```
-Ожидается строка вида `USB Serial Port (COMx)` с `VID_0403+PID_6010`.
+Затем запустить `main_project\pc_app\Start-AutoBrightness.bat`. В окне должно появиться:
+```
+Плата подключена (COM3), но измеритель не запущен ... Загрузка прошивки в SRAM...
+Прошивка загружена (JTAG location XXXX).
+Плата подключена: COM3
+```
+Номер COM-порта и **адрес JTAG на ноутбуке будут другими**: программа и скрипты определяют их сами.
 
-## Вариант B — разрабатывать (собирать и прошивать FPGA, запускать симуляции)
+### Шаг 4 (по желанию). Автозапуск
+`main_project\pc_app\Install-Autostart.bat`: программа будет запускаться скрыто при входе в Windows. Отключить: `Remove-Autostart.bat`.
+
+### Особенности ноутбука
+- Яркость встроенного экрана меняется через **WMI**, без прав администратора. На этом ПК (внешний монитор) использовался DDC/CI. WMI проверен тестами только на доступность, на живом ноутбуке — пока нет.
+- Если к ноутбуку подключён ещё и внешний монитор, меняется яркость встроенного экрана. Чтобы управлять внешним, нужно задать `"Backend": "ddc"` в `settings.json`.
+
+---
+
+## Вариант B — разрабатывать (собирать прошивку, симуляции)
+
+Всё из варианта A, плюс:
 
 | Что | Версия на этом ПК | Зачем | Где взять |
 |---|---|---|---|
-| **GOWIN EDA** (IDE + Programmer) | Standard 1.9.12.04, `C:\Gowin\Gowin_V1.9.12.04_x64` | синтез, P&R, загрузка в SRAM/Flash | gowinsemi.com (нужна регистрация); Education Edition бесплатна и поддерживает GW1NR-9C |
-| Лицензия GOWIN | файл `.lic`, указан в `IDE\bin\gwlicense.ini` | только для Standard | для Education не нужна |
-| **Icarus Verilog** | 12, сейчас лежит во временной папке `%LOCALAPPDATA%\Temp\opencode\iverilog\bin` | симуляции `simulate.ps1` | bleyer.org/icarus (Windows-сборки); путь передать как `-IcarusBin` |
-| **Git** | любая | репозиторий `git@github.com:Rhinoll/sipeed.git` (нужен SSH-ключ GitHub) | git-scm.com |
-| VS Code | любая (по желанию) | редактирование | code.visualstudio.com |
-| Драйвер FTDI | 2.12.36.20 на этом ПК | JTAG + COM | см. вариант A |
+| **GOWIN EDA** (IDE + Programmer) | Standard 1.9.12.04 в `C:\Gowin\Gowin_V1.9.12.04_x64` | синтез, P&R, IDE | gowinsemi.com (регистрация). **Education Edition** бесплатна и поддерживает GW1NR-9C |
+| Лицензия GOWIN | `.lic`, путь в `IDE\bin\gwlicense.ini` | только для Standard | для Education не нужна |
+| **Icarus Verilog** | 12, `%LOCALAPPDATA%\Temp\opencode\iverilog\bin` | `simulate.ps1` | bleyer.org/icarus (Windows-сборки). Путь передать: `simulate.ps1 -IcarusBin C:\iverilog\bin` |
+| **Git** | любая | репозиторий | git-scm.com |
+| VS Code | по желанию | редактирование | code.visualstudio.com |
 
-Особенности переноса:
-- Пути в скриптах заданы по умолчанию: `C:\Gowin\Gowin_V1.9.12.04_x64` и путь Icarus. Если на ноутбуке другие, передай `-GowinRoot` / `-IcarusBin` или поставь в те же папки.
-- **USB location JTAG** (сейчас `4625`) на другом ПК или порту будет другим. Определить: `programmer_cli.exe --scan-cables F`, выбрать **USB Debugger A** с рабочим адресом и передать `-Location <адрес>` в `load_sram.ps1` / `load_flash.ps1`. Подробности — в корневом [README.md](README.md), раздел 8.
-- Номер COM-порта на ноутбуке может отличаться: `pc_app` находит его сам, `read_uart.ps1 -Port COMx`.
-- В Icarus 12 запускай симуляции командой `simulate.ps1`. Установщик v14 на этом ПК блокировался Windows.
+Пути по умолчанию: `build.ps1 -GowinRoot <папка GOWIN>`, `simulate.ps1 -IcarusBin <папка>`. Загрузка (`load_sram.ps1`, `load_flash.ps1`) находит Programmer и адрес JTAG сама; вручную — `-Programmer <путь>` и `-Location <адрес>`. Работа в IDE описана в [USER_GUIDE.md](main_project/mds/USER_GUIDE.md), раздел 4.
+
+---
+
+## Если измеритель записать во Flash (пока НЕ делаем)
+`main_project\scripts\load_flash.ps1` (спросит подтверждение `YES`) **заменит тестовый счётчик**. После этого:
+- плата сама стартует измерителем от любого USB;
+- на ноутбуке **не нужен GOWIN Programmer**: только `pc_app` и драйвер FTDI;
+- в `settings.json` можно выключить `AutoLoadFirmware`, хотя это и не обязательно: если показания идут, программа ничего не загружает.

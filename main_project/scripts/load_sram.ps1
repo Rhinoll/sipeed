@@ -1,23 +1,25 @@
-# Loads a bitstream into FPGA SRAM (lost at power-off; Flash keeps its design).
-#   .\load_sram.ps1                -> light meter
-#   .\load_sram.ps1 -Target probe  -> wiring probe
+# Loads a bitstream into FPGA SRAM: runs until power-off, the Flash content is NOT touched
+# (after replugging the board starts the design stored in Flash again).
+#   .\load_sram.ps1                   -> light meter
+#   .\load_sram.ps1 -Target probe     -> wiring probe
+#   .\load_sram.ps1 -Location 4625    -> skip JTAG auto-detection
+# The programmer and the JTAG USB location are found automatically (see pc_app\GowinTools.psm1).
 param(
     [ValidateSet('meter', 'probe')][string]$Target = 'meter',
-    [int]$Location = 4625,
-    [string]$GowinRoot = 'C:\Gowin\Gowin_V1.9.12.04_x64'
+    [int]$Location = 0,                 # 0 = auto-detect
+    [string]$Programmer = 'auto'        # programmer_cli.exe, its folder or a GOWIN root folder
 )
 $ErrorActionPreference = 'Stop'
-$programmer = Join-Path $GowinRoot 'Programmer\bin\programmer_cli.exe'
+$root = Split-Path $PSScriptRoot -Parent
+Import-Module (Join-Path $root 'pc_app\GowinTools.psm1') -Force
+
 $name = @{ meter = 'light_meter'; probe = 'sensor_probe' }[$Target]
-$bitstream = Join-Path (Split-Path $PSScriptRoot -Parent) "src\impl_$Target\pnr\$name.fs"
-if (!(Test-Path -LiteralPath $programmer)) { throw "Programmer not found: $programmer" }
+$bitstream = Join-Path $root "src\impl_$Target\pnr\$name.fs"
 if (!(Test-Path -LiteralPath $bitstream)) { throw "Build first: .\build.ps1 -Target $Target" }
 
-# Operation 2 = SRAM Program
-Push-Location (Split-Path -Parent $programmer)
-try {
-    & $programmer --device GW1NR-9C --operation_index 2 --cable-index 4 --location $Location --frequency 2.5MHz --fsFile $bitstream
-    if ($LASTEXITCODE -ne 0) { throw "Programmer exited with code $LASTEXITCODE." }
-} finally {
-    Pop-Location
-}
+"Loading $name into SRAM..."
+$r = Invoke-BitstreamLoad -Bitstream $bitstream -Target sram -Programmer $Programmer -Location $Location
+$r.Summary
+"Programmer: $($r.Programmer); JTAG USB location: $($r.Location)"
+if (-not $r.Success) { throw 'SRAM load failed.' }
+'Done.'

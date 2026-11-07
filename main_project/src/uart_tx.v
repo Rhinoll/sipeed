@@ -1,7 +1,10 @@
 `timescale 1ns/1ps
 `default_nettype none
 
-// UART transmitter, 8N1. At 27 MHz, 115200 baud -> 234.375 cycles per bit.
+// UART transmitter, 8N1. At 27 MHz, 115200 baud -> 234.375 cycles per bit
+// (234 used: 0.16 % fast, well inside the UART tolerance).
+// Pulse `start` with `data` while busy=0; frame = start bit 0, 8 data bits LSB first, stop bit 1.
+// tx goes to FPGA pin 17 -> on-board BL702 USB bridge -> COM port on the PC.
 module uart_tx #(
     parameter integer CLK_HZ = 27000000,
     parameter integer BAUD = 115200

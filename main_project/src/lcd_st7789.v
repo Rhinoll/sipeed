@@ -109,6 +109,13 @@ module lcd_st7789 #(
         end
     endfunction
 
+    // Sequence:
+    //   ST_RESET/RECOVER/WAKE/SLEEP : hardware reset 100 ms, wait 200 ms, Sleep Out (0x11), wait 120 ms
+    //   ST_INIT                     : 59 bytes of init_command() (MADCTL, colour format, gamma, Display On)
+    //   ST_FRAME -> ST_WINDOW       : frame_start pulse, address window 240x135 + RAMWR (window_command())
+    //   ST_PIX_WAIT/PIXEL/LOW/ADVANCE : for every x/y: wait for the renderer, send 2 bytes RGB565
+    //   ST_PAUSE                    : 10 ms, then the next frame (continuous ~10 FPS refresh)
+    //   ST_SEND/ST_WAIT             : "subroutine" sending one byte, returns to return_state
     always @(posedge clk) begin
         if (reset) begin
             state <= ST_RESET;

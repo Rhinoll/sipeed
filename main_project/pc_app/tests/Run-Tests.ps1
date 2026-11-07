@@ -100,10 +100,31 @@ $mock = @(
     [pscustomobject]@{ Name = 'USB Serial Device (COM3)';  PNPDeviceID = 'USB\VID_1A86&PID_7523\5&1' },
     [pscustomobject]@{ Name = 'USB Serial Port (COM5)';    PNPDeviceID = 'FTDIBUS\VID_0403+PID_6010+FACTORYAIOT_PROB\0000' }
 )
-$cand = Get-BoardPortCandidates -PnpDevices $mock
+$cand = @(Get-BoardPortCandidates -PnpDevices $mock)
+$one = @(Get-BoardPortCandidates -PnpDevices @($mock[2]))
+Check 'single port stays a list (no string unrolling)' ($one.Count -eq 1 -and $one[0] -eq 'COM5')
 Check 'Tang Nano port ranked first' ($cand[0] -eq 'COM5') ($cand -join ',')
 Check 'all ports kept as fallback'  ($cand.Count -eq 3)
 Check 'explicit port is respected'  ((Find-LightMeterPort -Preferred 'COM9') -eq 'COM9')
+
+$boards = @(Get-BoardPorts -PnpDevices $mock)
+Check 'board port filter (VID_0403 PID_6010 only)' ($boards.Count -eq 1 -and $boards[0] -eq 'COM5')
+
+Write-Host '--- GOWIN programmer helpers (GowinTools.psm1)'
+Import-Module (Join-Path $app 'GowinTools.psm1') -Force
+$scanText = " Cable found:  USB Debugger A/0/4626/null (USB location:4626)`n Cable found:  USB Debugger A/1/4625/null (USB location:4625)`n Cost 0.04 second(s)"
+$locs = ConvertFrom-CableScan $scanText
+Check 'cable scan parsed, lowest location first' ($locs.Count -eq 2 -and $locs[0] -eq 4625 -and $locs[1] -eq 4626) ($locs -join ',')
+Check 'no cables -> empty list' ((ConvertFrom-CableScan 'Error: no cable').Count -eq 0)
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
+$r = Invoke-ProgrammerCli -Programmer "$env:SystemRoot\System32\PING.EXE" -Arguments @('-n', '30', '127.0.0.1') -TimeoutSec 2
+Check 'hung programmer is killed after timeout' ($r.TimedOut -and $sw.Elapsed.TotalSeconds -lt 8) ("{0:N1}s" -f $sw.Elapsed.TotalSeconds)
+$r = Invoke-ProgrammerCli -Programmer "$env:SystemRoot\System32\cmd.exe" -Arguments @('/c', 'echo', 'path with spaces') -TimeoutSec 5
+Check 'arguments with spaces are passed quoted' ((-not $r.TimedOut) -and $r.Output -match '"path with spaces"') $r.Output
+$fs = Join-Path $app ([string](Get-DefaultSettings).Bitstream)
+Check 'default Bitstream path points to the built meter' (Test-Path -LiteralPath $fs) $fs
+$prog = Find-GowinProgrammer
+Write-Host "       programmer on this PC: $(if ($prog) { $prog } else { 'not installed' })"
 
 Write-Host '--- Backends (no brightness is changed)'
 $none = Get-BrightnessBackend 'none'
