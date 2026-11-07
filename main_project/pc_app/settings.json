@@ -1,0 +1,13 @@
+{
+    "_comment": "Curve: [lux, brightness %] points, interpolated on a log scale. Backend: auto | wmi (laptop) | ddc (external monitor) | none. Port: auto | COM5 ...",
+    "Port": "auto",
+    "Backend": "auto",
+    "MinBrightness": 10,
+    "MaxBrightness": 100,
+    "Curve": [[0, 10], [10, 20], [50, 35], [200, 50], [500, 65], [1000, 80], [3000, 95], [10000, 100]],
+    "Smoothing": 0.3,
+    "Hysteresis": 3,
+    "MaxStepPerUpdate": 5,
+    "MinIntervalMs": 250,
+    "NoDataTimeoutSec": 5
+}
